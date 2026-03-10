@@ -63,7 +63,7 @@ function destroy_package() {
     log warn "Volumes are only deleted on the host on which the command is run. Postgres volumes on other nodes are not deleted"
   fi
 
-  docker::prune_configs "pipeline"
+  docker::prune_configs "datapipeline"
 }
 
 main() {

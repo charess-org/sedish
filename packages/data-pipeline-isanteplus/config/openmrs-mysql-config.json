@@ -1,0 +1,6 @@
+{
+  "jdbcDriverClass": "com.mysql.cj.jdbc.Driver",
+  "jdbcUrl": "jdbc:mysql://mysql:3306/openmrs",
+  "dbUser": "root",
+  "dbPassword": "root_password"
+}

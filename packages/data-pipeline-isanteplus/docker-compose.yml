@@ -1,10 +1,9 @@
 version: '3.9'
 
 services:
-    ## SHR Resource Stream
-  streaming-pipeline: 
-    image: ghcr.io/i-tech-uw/openmrs-fhir-analytics/streaming-binlog:latest
-    
+  ## SHR Resource Stream - fhir-data-pipes pipeline controller
+  streaming-pipeline:
+    image: ghcr.io/digi-uw/openmrs-fhir-analytics:latest
     environment:
       - OPENMRS_URL=${OPENMRS_URL}
       - OPENMRS_USERNAME=${OPENMRS_USERNAME}
@@ -12,27 +11,38 @@ services:
       - SINK_URL=${SINK_URL}
       - SINK_USERNAME=${SINK_USERNAME}
       - SINK_PASSWORD=${SINK_PASSWORD}
-      - JDBC_FETCH_SIZE=${JDBC_FETCH_SIZE}
-      - JDBC_MAX_POOL_SIZE=${JDBC_MAX_POOL_SIZE}
-      - JDBC_INITIAL_POOL_SIZE=${JDBC_INITIAL_POOL_SIZE}
-      - JDBC_DRIVER_CLASS=${JDBC_DRIVER_CLASS}
-      # the 2 variable below should be same as volume mappings above
       - PARQUET_PATH=${PARQUET_PATH}
-      - FHIR_DEBEZIUM_CONFIG_PATH=${FHIR_DEBEZIUM_CONFIG_PATH}
+      - INCREMENTAL_SCHEDULE=${INCREMENTAL_SCHEDULE}
+      - PURGE_SCHEDULE=${PURGE_SCHEDULE}
+      - NUM_DWH_SNAPSHOTS=${NUM_DWH_SNAPSHOTS}
+      - RESOURCE_LIST=${RESOURCE_LIST}
     configs:
-      - target: /deployments/config.json
-        source: config.json
-      
+      - source: application_yaml
+        target: /app/config/application.yaml
+      - source: db_config_json
+        target: /app/config/openmrs-mysql-config.json
+    volumes:
+      - pipeline-dwh:/dwh
     networks:
-     - openhim
-     - shr
+      - openhim
+      - shr
+      - mysql
 
 configs:
-  config.json:
-    file: ./config/config.json
-    name: datapipeline_config.json
+  application_yaml:
+    file: ./config/application.yaml
+    name: datapipeline_application_yaml
     labels:
-      name: datapipeline_config.json
+      name: datapipeline_application_yaml
+  db_config_json:
+    file: ./config/openmrs-mysql-config.json
+    name: datapipeline_db_config_json
+    labels:
+      name: datapipeline_db_config_json
+
+volumes:
+  pipeline-dwh:
+
 networks:
   openhim:
     name: openhim_public
@@ -40,7 +50,6 @@ networks:
   shr:
     name: shr
     external: true
-
-
-
-
+  mysql:
+    name: mysql_public
+    external: true

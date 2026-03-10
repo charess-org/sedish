@@ -1,0 +1,43 @@
+fhirdata:
+  # Reads resource IDs directly from OpenMRS MySQL DB (fast), then fetches
+  # each full FHIR resource from the FHIR2 API. Replaces the old streaming-binlog
+  # Debezium approach with a scheduled batch pipeline.
+  fhirFetchMode: "OPENMRS_JDBC"
+
+  # OpenMRS FHIR2 module endpoint - used to fetch full FHIR resources
+  fhirServerUrl: "${OPENMRS_URL}/ws/fhir2/R4"
+  fhirServerUserName: "${OPENMRS_USERNAME}"
+  fhirServerPassword: "${OPENMRS_PASSWORD}"
+
+  # Path to MySQL JDBC config for reading resource IDs from OpenMRS DB
+  dbConfig: "/app/config/openmrs-mysql-config.json"
+
+  # Sink FHIR server (OpenHIM proxy to SHR) - equivalent to old SINK_URL
+  sinkFhirServerUrl: "${SINK_URL}"
+  sinkUserName: "${SINK_USERNAME}"
+  sinkPassword: "${SINK_PASSWORD}"
+
+  # Parquet output path (inside the pipeline-dwh volume)
+  dwhRootPrefix: "${PARQUET_PATH:/dwh/pipeline_DWH}"
+  generateParquetFiles: true
+
+  # Run incremental pipeline on schedule. Unlike the old streaming-binlog
+  # which was real-time CDC, this polls for changes on a schedule.
+  # Adjust as needed: "*/40 * * * * *" = every 40 seconds, "0 0 * * * *" = hourly
+  incrementalSchedule: "${INCREMENTAL_SCHEDULE:0 0 * * * *}"
+  purgeSchedule: "${PURGE_SCHEDULE:0 30 * * * *}"
+  numOfDwhSnapshotsToRetain: ${NUM_DWH_SNAPSHOTS:2}
+
+  # FHIR resources to sync - mapped from enabled entities in the old config.json
+  resourceList: "${RESOURCE_LIST:Patient,Encounter,Observation,Condition,AllergyIntolerance,MedicationRequest,Practitioner,Group}"
+
+  fhirVersion: "R4"
+  numThreads: -1
+  autoGenerateFlinkConfiguration: true
+  rowGroupSizeForParquetFiles: 33554432  # 32mb
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,pipeline-metrics
