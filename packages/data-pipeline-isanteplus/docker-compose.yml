@@ -1,9 +1,9 @@
-version: '3.9'
+version: "3.9"
 
 services:
   ## SHR Resource Stream - fhir-data-pipes pipeline controller
   streaming-pipeline:
-    image: ghcr.io/digi-uw/openmrs-fhir-analytics:latest
+    image: itechuw/fhir-data-pipes:develop
     environment:
       - OPENMRS_URL=${OPENMRS_URL}
       - OPENMRS_USERNAME=${OPENMRS_USERNAME}
