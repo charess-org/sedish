@@ -27,6 +27,7 @@ services:
       - openhim
       - shr
       - mysql
+      - isanteplus
 
 configs:
   application_yaml:
@@ -52,4 +53,7 @@ networks:
     external: true
   mysql:
     name: mysql_public
+    external: true
+  isanteplus:
+    name: isanteplus_public
     external: true
