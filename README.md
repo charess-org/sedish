@@ -95,15 +95,55 @@ This project deploys a multi-component Health Information Exchange (HIE) on a cl
    sudo apt update && sudo apt upgrade -y
    ```
 
+### Running on macOS (Local Development)
+
+macOS is supported via Docker Desktop and the macOS CLI binary.
+
+1. **Install Docker Desktop** and ensure it is running.
+
+2. **Download the macOS CLI:**
+   ```bash
+   ./get-cli.sh macos
+   # Use ./instant-macos instead of ./instant for all commands
+   ```
+
+3. **Build required local images** (requires GitHub access to `ghcr.io/isanteplus`):
+   ```bash
+   docker login ghcr.io
+   docker build -t itechuw/docker-isanteplus-server:local-2 packages/emr-isanteplus
+   docker build -t isanteplus-mysql:5.7.44 projects/isanteplus-db
+   ./build-image.sh
+   ```
+
+4. **Initialize Docker Swarm:**
+   ```bash
+   docker swarm init
+   ```
+
+5. **Configure `.env`** (copy from `.env.hie` and uncomment the Mac-specific line):
+   ```bash
+   cp .env.hie .env
+   ```
+   Then uncomment `DOCKER_HOST=unix:///var/run/docker.sock` in your `.env`. This is required because the management container runs as root and cannot resolve the `desktop-linux` Docker context inside the container.
+
+6. **Deploy:**
+   ```bash
+   ./instant-macos project up --env-file .env
+   ```
+
+> **Note:** Docker Desktop should have at least 8GB of memory allocated (Settings → Resources).
+
+---
+
 ### Installing Git and Docker
 
-1. **Install Git:**  
+1. **Install Git:**
    ```bash
    sudo apt install -y git
    ```
 
-2. **Install Docker:**  
-   Follow [Docker’s installation guide](https://docs.docker.com/engine/install/ubuntu/) for your Linux distribution. 
+2. **Install Docker:**
+   Follow [Docker’s installation guide](https://docs.docker.com/engine/install/ubuntu/) for your Linux distribution.
 
 ### Initializing Docker Swarm
 
