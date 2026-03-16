@@ -2538,7 +2538,7 @@ CREATE TABLE `fhir_patient_identifier_system` (
 --
 
 /*!40000 ALTER TABLE `fhir_patient_identifier_system` DISABLE KEYS */;
-INSERT INTO `fhir_patient_identifier_system` VALUES (3,4,'http://isanteplus.org/openmrs/fhir2/6-code-st','CodeST',NULL,1,'2021-12-17 06:43:46',NULL,NULL,0,NULL,NULL,NULL,'9d87b961-fdfa-42eb-922e-145c84a92bca'),(4,5,'http://isanteplus.org/openmrs/fhir2/5-code-national','Code National',NULL,1,'2021-12-17 06:43:52',NULL,NULL,0,NULL,NULL,NULL,'a93d3dc3-3f07-4885-b863-65b469b1558c'),(5,3,'http://isanteplus.org/openmrs/fhir2/3-isanteplus-id','iSantePlus ID',NULL,1,'2021-06-17 08:29:28',NULL,NULL,0,NULL,NULL,NULL,'59c6ba65-34bb-4db2-a0a0-dd9d60411ad1');
+INSERT INTO `fhir_patient_identifier_system` VALUES (3,4,'http://isanteplus.org/openmrs/fhir2/6-code-st','CodeST',NULL,1,'2021-12-17 06:43:46',NULL,NULL,0,NULL,NULL,NULL,'9d87b961-fdfa-42eb-922e-145c84a92bca'),(4,5,'http://isanteplus.org/openmrs/fhir2/5-code-national','Code National',NULL,1,'2021-12-17 06:43:52',NULL,NULL,0,NULL,NULL,NULL,'a93d3dc3-3f07-4885-b863-65b469b1558c'),(5,3,'http://isanteplus.org/openmrs/fhir2/3-isanteplus-id','iSantePlus ID',NULL,1,'2021-06-17 08:29:28',NULL,NULL,0,NULL,NULL,NULL,'59c6ba65-34bb-4db2-a0a0-dd9d60411ad1'),(6,6,'http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code','Biometrics National Reference Code',NULL,1,'2024-01-01 00:00:00',NULL,NULL,0,NULL,NULL,NULL,'bb484985-f763-4ebf-a36e-7e461d9dd4b7');
 /*!40000 ALTER TABLE `fhir_patient_identifier_system` ENABLE KEYS */;
 
 --
