@@ -1,16 +1,11 @@
 fhirdata:
-  # Reads resource IDs directly from OpenMRS MySQL DB (fast), then fetches
-  # each full FHIR resource from the FHIR2 API. Replaces the old streaming-binlog
-  # Debezium approach with a scheduled batch pipeline.
-  fhirFetchMode: "OPENMRS_JDBC"
+  # Fetches FHIR resources directly from the OpenMRS FHIR2 REST API.
+  fhirFetchMode: "FHIR_SEARCH"
 
-  # OpenMRS FHIR2 module endpoint - used to fetch full FHIR resources
+  # OpenMRS FHIR2 module endpoint
   fhirServerUrl: "${OPENMRS_URL}/ws/fhir2/R4"
   fhirServerUserName: "${OPENMRS_USERNAME}"
   fhirServerPassword: "${OPENMRS_PASSWORD}"
-
-  # Path to MySQL JDBC config for reading resource IDs from OpenMRS DB
-  dbConfig: "/app/config/openmrs-mysql-config.json"
 
   # Sink FHIR server (OpenHIM proxy to SHR) - equivalent to old SINK_URL
   sinkFhirServerUrl: "${SINK_URL}"

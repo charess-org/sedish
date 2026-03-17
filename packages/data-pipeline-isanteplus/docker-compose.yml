@@ -19,14 +19,11 @@ services:
     configs:
       - source: application_yaml
         target: /app/config/application.yaml
-      - source: db_config_json
-        target: /app/config/openmrs-mysql-config.json
     volumes:
       - pipeline-dwh:/dwh
     networks:
       - openhim
       - shr
-      - mysql
       - isanteplus
 
 configs:
@@ -35,11 +32,6 @@ configs:
     name: datapipeline_application_yaml
     labels:
       name: datapipeline_application_yaml
-  db_config_json:
-    file: ./config/openmrs-mysql-config.json
-    name: datapipeline_db_config_json
-    labels:
-      name: datapipeline_db_config_json
 
 volumes:
   pipeline-dwh:
