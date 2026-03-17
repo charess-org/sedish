@@ -508,13 +508,41 @@ This project supports two methods for managing SSL/TLS certificates for HTTPS, p
   
 ---
 
+## Stopping and Cleaning Up
+
+### Stop all running stacks
+To remove all deployed Docker stacks at once:
+```bash
+docker stack rm $(docker stack ls --format "{{.Name}}" | tr ‘\n’ ‘ ‘)
+```
+
+### Remove unused networks
+After stacks are removed, prune orphaned Docker networks:
+```bash
+docker network prune -f
+```
+
+### Stop a specific package
+```bash
+./instant package down -n <package-name> --env-file .env
+```
+
+### Tear down the entire project
+```bash
+./instant project down --env-file .env
+```
+
+> **Note:** Stopping stacks does not remove volumes. To also remove persistent data, run `docker volume prune -f` — use with caution as this is irreversible.
+
+---
+
 ## Troubleshooting & Logging
 
-- **Logs:**  
+- **Logs:**
   All service logs are stored in `/tmp/logs` (or the location specified by `BASHLOG_FILE_PATH` in your .env file). Review these logs for error messages and warnings.
-- **Health Checks:**  
+- **Health Checks:**
   Use built-in container health checks and monitor via Docker Swarm’s service status.
-- **Security Audits:**  
+- **Security Audits:**
   Periodically rotate secrets and swarm CA keys. Review AWS CloudWatch and GuardDuty logs for any anomalies.
 
 ---
