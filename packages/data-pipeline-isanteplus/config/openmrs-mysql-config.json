@@ -1,9 +1,0 @@
-{
-  "jdbcDriverClass": "com.mysql.cj.jdbc.Driver",
-  "databaseService": "mysql",
-  "databaseHostName": "mysql",
-  "databasePort": "3306",
-  "databaseName": "openmrs",
-  "databaseUser": "root",
-  "databasePassword": "root_password"
-}
