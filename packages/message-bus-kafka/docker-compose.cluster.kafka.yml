@@ -1,0 +1,76 @@
+version: "3.9"
+
+services:
+  kafka-01:
+    environment:
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-01:9093,2@kafka-02:9093,3@kafka-03:9093
+    deploy:
+      placement:
+        constraints:
+          - "node.labels.name==${KAFKA_01_PLACEMENT}"
+
+  kafka-02:
+    image: ${KAFKA_IMAGE}
+    hostname: "{{.Node.Hostname}}-{{.Service.Name}}"
+    environment:
+      CLUSTER_ID: "ehB92ChxEe2iYQAAAkKsEg"
+      KAFKA_NODE_ID: 2
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-02:9092
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-01:9093,2@kafka-02:9093,3@kafka-03:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+    volumes:
+      - kafka-02-data:/var/lib/kafka/data
+    deploy:
+      placement:
+        constraints:
+          - "node.labels.name==${KAFKA_02_PLACEMENT}"
+      replicas: ${KAFKA_REPLICAS}
+      resources:
+        limits:
+          memory: ${KAFKA_MEMORY_LIMIT}
+        reservations:
+          memory: ${KAFKA_MEMORY_RESERVE}
+      restart_policy:
+        condition: on-failure
+    networks:
+      public:
+      default:
+
+  kafka-03:
+    image: ${KAFKA_IMAGE}
+    hostname: "{{.Node.Hostname}}-{{.Service.Name}}"
+    environment:
+      CLUSTER_ID: "ehB92ChxEe2iYQAAAkKsEg"
+      KAFKA_NODE_ID: 3
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-03:9092
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-01:9093,2@kafka-02:9093,3@kafka-03:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+    volumes:
+      - kafka-03-data:/var/lib/kafka/data
+    deploy:
+      placement:
+        constraints:
+          - "node.labels.name==${KAFKA_03_PLACEMENT}"
+      replicas: ${KAFKA_REPLICAS}
+      resources:
+        limits:
+          memory: ${KAFKA_MEMORY_LIMIT}
+        reservations:
+          memory: ${KAFKA_MEMORY_RESERVE}
+      restart_policy:
+        condition: on-failure
+    networks:
+      public:
+      default:
+
+volumes:
+  kafka-02-data:
+  kafka-03-data:
