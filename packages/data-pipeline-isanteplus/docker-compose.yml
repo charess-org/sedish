@@ -25,6 +25,7 @@ services:
       - openhim
       - shr
       - isanteplus
+      - hapi-fhir
 
 configs:
   application_yaml:
@@ -48,4 +49,7 @@ networks:
     external: true
   isanteplus:
     name: isanteplus_public
+    external: true
+  hapi-fhir:
+    name: hapi-fhir_public
     external: true

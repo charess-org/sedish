@@ -77,6 +77,9 @@ services:
       OPENHIM_API_HOST: ${OPENHIM_API_HOST}
       OPENHIM_API_PORT: ${OPENHIM_API_PORT}
       NODE_TLS_REJECT_UNAUTHORIZED: 0
+    configs:
+      - source: openhim_console_config
+        target: /usr/share/nginx/html/config/default.json
     networks:
       reverse-proxy:
       traefik:
@@ -103,6 +106,13 @@ services:
         reservations:
           cpus: ${OPENHIM_CONSOLE_CPU_RESERVE}
           memory: ${OPENHIM_CONSOLE_MEMORY_RESERVE}
+
+configs:
+  openhim_console_config:
+    file: ./config/console-default.json
+    name: openhim-console-config
+    labels:
+      name: openhim
 
 networks:
   kafka:

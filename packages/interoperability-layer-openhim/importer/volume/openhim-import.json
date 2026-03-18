@@ -129,9 +129,21 @@
       "matchContentJson": null,
       "matchContentValue": null,
       "properties": [],
-      "txViewAcl": [],
+      "txViewAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "txViewFullAcl": [],
-      "txRerunAcl": [],
+      "txRerunAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "alerts": [],
       "status": "enabled",
       "rewriteUrls": false,
@@ -184,9 +196,21 @@
       ],
       "matchContentTypes": [],
       "properties": [],
-      "txViewAcl": [],
+      "txViewAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "txViewFullAcl": [],
-      "txRerunAcl": [],
+      "txRerunAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "alerts": [],
       "status": "enabled",
       "rewriteUrls": false,
@@ -238,9 +262,21 @@
       ],
       "matchContentTypes": [],
       "properties": [],
-      "txViewAcl": [],
+      "txViewAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "txViewFullAcl": [],
-      "txRerunAcl": [],
+      "txRerunAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "alerts": [],
       "status": "enabled",
       "rewriteUrls": false,
@@ -299,9 +335,21 @@
       ],
       "matchContentTypes": [],
       "properties": [],
-      "txViewAcl": [],
+      "txViewAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "txViewFullAcl": [],
-      "txRerunAcl": [],
+      "txRerunAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "alerts": [],
       "status": "enabled",
       "rewriteUrls": false,
@@ -352,9 +400,21 @@
       ],
       "matchContentTypes": [],
       "properties": [],
-      "txViewAcl": [],
+      "txViewAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "txViewFullAcl": [],
-      "txRerunAcl": [],
+      "txRerunAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "alerts": [],
       "status": "enabled",
       "rewriteUrls": false,
@@ -415,9 +475,21 @@
       "matchContentJson": null,
       "matchContentValue": null,
       "properties": [],
-      "txViewAcl": [],
+      "txViewAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "txViewFullAcl": [],
-      "txRerunAcl": [],
+      "txRerunAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "alerts": [],
       "status": "enabled",
       "rewriteUrls": false,
@@ -484,9 +556,21 @@
       "matchContentJson": null,
       "matchContentValue": null,
       "properties": [],
-      "txViewAcl": [],
+      "txViewAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "txViewFullAcl": [],
-      "txRerunAcl": [],
+      "txRerunAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
       "status": "enabled",
       "rewriteUrls": false,
       "addAutoRewriteRules": true,
