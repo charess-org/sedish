@@ -27,14 +27,14 @@ services:
 configs:
   application_yaml:
     file: ./config/application.yaml
-    name: datapipeline_application_yaml
+    name: pipeline_application_yaml
     labels:
-      name: datapipeline_application_yaml
+      name: pipeline_application_yaml
   flink_conf_yaml:
     file: ./config/flink-conf.yaml
-    name: datapipeline_flink_conf_yaml
+    name: pipeline_flink_conf_yaml
     labels:
-      name: datapipeline_flink_conf_yaml
+      name: pipeline_flink_conf_yaml
 
 volumes:
   pipeline-dwh:

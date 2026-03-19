@@ -95,55 +95,15 @@ This project deploys a multi-component Health Information Exchange (HIE) on a cl
    sudo apt update && sudo apt upgrade -y
    ```
 
-### Running on macOS (Local Development)
-
-macOS is supported via Docker Desktop and the macOS CLI binary.
-
-1. **Install Docker Desktop** and ensure it is running.
-
-2. **Download the macOS CLI:**
-   ```bash
-   ./get-cli.sh macos
-   # Use ./instant-macos instead of ./instant for all commands
-   ```
-
-3. **Build required local images** (requires GitHub access to `ghcr.io/isanteplus`):
-   ```bash
-   docker login ghcr.io
-   docker build -t itechuw/docker-isanteplus-server:local-2 packages/emr-isanteplus
-   docker build -t isanteplus-mysql:5.7.44 projects/isanteplus-db
-   ./build-image.sh
-   ```
-
-4. **Initialize Docker Swarm:**
-   ```bash
-   docker swarm init
-   ```
-
-5. **Configure `.env`** (copy from `.env.hie` and uncomment the Mac-specific line):
-   ```bash
-   cp .env.hie .env
-   ```
-   Then uncomment `DOCKER_HOST=unix:///var/run/docker.sock` in your `.env`. This is required because the management container runs as root and cannot resolve the `desktop-linux` Docker context inside the container.
-
-6. **Deploy:**
-   ```bash
-   ./instant-macos project up --env-file .env
-   ```
-
-> **Note:** Docker Desktop should have at least 8GB of memory allocated (Settings → Resources).
-
----
-
 ### Installing Git and Docker
 
-1. **Install Git:**
+1. **Install Git:**  
    ```bash
    sudo apt install -y git
    ```
 
-2. **Install Docker:**
-   Follow [Docker’s installation guide](https://docs.docker.com/engine/install/ubuntu/) for your Linux distribution.
+2. **Install Docker:**  
+   Follow [Docker’s installation guide](https://docs.docker.com/engine/install/ubuntu/) for your Linux distribution. 
 
 ### Initializing Docker Swarm
 
@@ -508,41 +468,13 @@ This project supports two methods for managing SSL/TLS certificates for HTTPS, p
   
 ---
 
-## Stopping and Cleaning Up
-
-### Stop all running stacks
-To remove all deployed Docker stacks at once:
-```bash
-docker stack rm $(docker stack ls --format "{{.Name}}" | tr ‘\n’ ‘ ‘)
-```
-
-### Remove unused networks
-After stacks are removed, prune orphaned Docker networks:
-```bash
-docker network prune -f
-```
-
-### Stop a specific package
-```bash
-./instant package down -n <package-name> --env-file .env
-```
-
-### Tear down the entire project
-```bash
-./instant project down --env-file .env
-```
-
-> **Note:** Stopping stacks does not remove volumes. To also remove persistent data, run `docker volume prune -f` — use with caution as this is irreversible.
-
----
-
 ## Troubleshooting & Logging
 
-- **Logs:**
+- **Logs:**  
   All service logs are stored in `/tmp/logs` (or the location specified by `BASHLOG_FILE_PATH` in your .env file). Review these logs for error messages and warnings.
-- **Health Checks:**
+- **Health Checks:**  
   Use built-in container health checks and monitor via Docker Swarm’s service status.
-- **Security Audits:**
+- **Security Audits:**  
   Periodically rotate secrets and swarm CA keys. Review AWS CloudWatch and GuardDuty logs for any anomalies.
 
 ---

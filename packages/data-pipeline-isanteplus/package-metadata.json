@@ -5,17 +5,5 @@
   "type": "infrastructure",
   "version": "0.0.0",
   "dependencies": [],
-  "environmentVariables": {
-    "OPENMRS_URL": "http://isanteplus:8080/openmrs",
-    "OPENMRS_USERNAME": "admin",
-    "OPENMRS_PASSWORD": "Admin123",
-    "SINK_URL": "http://hapi-fhir:8080/fhir",
-    "SINK_USERNAME": "",
-    "SINK_PASSWORD": "",
-    "PARQUET_PATH": "/dwh/pipeline_DWH",
-    "INCREMENTAL_SCHEDULE": "0 0 * * * *",
-    "PURGE_SCHEDULE": "0 30 * * * *",
-    "NUM_DWH_SNAPSHOTS": "2",
-    "RESOURCE_LIST": "Patient,Encounter,Observation,Condition,AllergyIntolerance,MedicationRequest,Practitioner,Group"
-  }
+  "environmentVariables": {}
 }
