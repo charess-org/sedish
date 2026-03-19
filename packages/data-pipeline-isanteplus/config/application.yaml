@@ -8,8 +8,8 @@ fhirdata:
 
   # This is where you set where the Data is sent to.
   sinkFhirServerUrl: "http://openhim-core:5001/SHR/fhir"
-  sinkUserName: "shr-pipeline"
-  sinkPassword: "admin"
+  sinkUserName: "root@openhim.org"
+  sinkPassword: "instant101"
   sinkDbConfigPath:
 
   dwhRootPrefix: "/dwh/pipeline_DWH"
