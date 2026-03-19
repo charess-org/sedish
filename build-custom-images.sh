@@ -67,5 +67,5 @@ while IFS= read -r line; do
 done <<< "$envs"
 
 # Build the Docker image
-# docker build -t isanteplus-mysql:5.7.44 ./projects/isanteplus-db
+docker build -t isanteplus-mysql:5.7.44 ./projects/isanteplus-db
 
