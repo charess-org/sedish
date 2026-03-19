@@ -429,13 +429,13 @@ The Elasticsearch analytics service requires this directory to exist as a bind m
 ./build-image.sh           # builds the management/deployment image
 ```
 
-#### Step 11 — Deploy (first time only)
+#### Step 10 — Deploy (first time only)
 ```bash
 ./instant project init --env-file .env
 ```
 This provisions SSL certificates, runs all importers (OpenHIM channels/clients, HAPI FHIR database, etc.), and starts all services. **Use `init` only once per clean environment.**
 
-#### Step 12 — Verify deployment
+#### Step 11 — Verify deployment
 ```bash
 docker service ls
 ```

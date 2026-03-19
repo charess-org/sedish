@@ -85,6 +85,10 @@ function generate_real_certificates() {
         staging_args="--staging"
     fi
 
+    # Safety net: if anything fails after nginx is scaled down, restore it before exiting
+    # so the deployment isn't left with nginx at 0 replicas and no traffic served.
+    trap "docker service scale ${STACK}_${SERVICE_NAMES}=1 2>/dev/null || true" EXIT
+
     # Nginx holds port 80 at this point — scale it down so certbot can bind port 80
     # for the HTTP-01 ACME challenge. update_nginx_real_certificates will bring it back.
     try "docker service scale ${STACK}_${SERVICE_NAMES}=0" \
@@ -117,6 +121,10 @@ function generate_real_certificates() {
     readonly NEWER_TIMESTAMP
 
     create_secrets_from_certificates "${NEWER_TIMESTAMP}"
+
+    # Certificates obtained — clear the safety net; update_nginx_real_certificates
+    # will restore nginx via --replicas 1.
+    trap - EXIT
 }
 
 function update_nginx_real_certificates() {
@@ -173,7 +181,7 @@ set_secure_mode() {
     #Generate real certificate
     generate_real_certificates
 
-    #Update nginx to use the dummy certificates
+    #Update nginx to use the real certificates
     update_nginx_real_certificates
 }
 
