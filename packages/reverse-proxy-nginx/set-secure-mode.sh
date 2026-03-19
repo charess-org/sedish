@@ -84,16 +84,13 @@ function generate_real_certificates() {
     if [[ "${STAGING}" == "true" ]]; then
         staging_args="--staging"
     fi
-    log info "docker run --rm \
-          --network host \
-          --name certbot \
-          -v data-certbot-conf:/etc/letsencrypt/archive/${DOMAIN_NAME} \
-          certbot/certbot:v1.23.0 certonly -n \
-          --standalone \
-          ${staging_args} \
-          -m ${RENEWAL_EMAIL} \
-          ${DOMAIN_ARGS[*]} \
-          --agree-tos"
+
+    # Nginx holds port 80 at this point — scale it down so certbot can bind port 80
+    # for the HTTP-01 ACME challenge. update_nginx_real_certificates will bring it back.
+    try "docker service scale ${STACK}_${SERVICE_NAMES}=0" \
+        throw \
+        "Failed to scale down nginx before certificate generation"
+
     try "docker run --rm \
           --network host \
           --name certbot \
@@ -130,6 +127,7 @@ function update_nginx_real_certificates() {
 
     log info "Updating $SERVICE_NAMES service: adding secrets for generated certificates..."
     try "docker service update \
+          --replicas 1 \
           --secret-rm ${curr_full_chain_name} \
           --secret-rm ${curr_priv_key_name} \
           --secret-add source=${NEWER_TIMESTAMP}-fullchain.pem,target=/run/secrets/fullchain.pem \
