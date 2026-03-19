@@ -1,26 +1,23 @@
 version: "3.9"
 
 services:
-  ## SHR Resource Stream - fhir-data-pipes pipeline controller
   streaming-pipeline:
-    image: itechuw/fhir-data-pipes:develop
+    image: us-docker.pkg.dev/cloud-build-fhir/fhir-analytics/main:latest
     environment:
-      - OPENMRS_URL=${OPENMRS_URL}
-      - OPENMRS_USERNAME=${OPENMRS_USERNAME}
-      - OPENMRS_PASSWORD=${OPENMRS_PASSWORD}
-      - SINK_URL=${SINK_URL}
-      - SINK_USERNAME=${SINK_USERNAME}
-      - SINK_PASSWORD=${SINK_PASSWORD}
-      - PARQUET_PATH=${PARQUET_PATH}
-      - INCREMENTAL_SCHEDULE=${INCREMENTAL_SCHEDULE}
-      - PURGE_SCHEDULE=${PURGE_SCHEDULE}
-      - NUM_DWH_SNAPSHOTS=${NUM_DWH_SNAPSHOTS}
-      - RESOURCE_LIST=${RESOURCE_LIST}
+      - JAVA_OPTS=-Xms2g -Xmx2g
+      - FLINK_CONF_DIR=/app/config
     configs:
       - source: application_yaml
         target: /app/config/application.yaml
+      - source: flink_conf_yaml
+        target: /app/config/flink-conf.yaml
     volumes:
       - pipeline-dwh:/dwh
+    ports:
+      - target: 8080
+        published: 8095
+        protocol: tcp
+        mode: host
     networks:
       - openhim
       - shr
@@ -33,6 +30,11 @@ configs:
     name: datapipeline_application_yaml
     labels:
       name: datapipeline_application_yaml
+  flink_conf_yaml:
+    file: ./config/flink-conf.yaml
+    name: datapipeline_flink_conf_yaml
+    labels:
+      name: datapipeline_flink_conf_yaml
 
 volumes:
   pipeline-dwh:

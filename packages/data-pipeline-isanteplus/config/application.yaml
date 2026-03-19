@@ -1,38 +1,38 @@
 fhirdata:
-  # Fetches FHIR resources directly from the OpenMRS FHIR2 REST API.
   fhirFetchMode: "FHIR_SEARCH"
 
-  # OpenMRS FHIR2 module endpoint
-  fhirServerUrl: "${OPENMRS_URL}/ws/fhir2/R4"
-  fhirServerUserName: "${OPENMRS_USERNAME}"
-  fhirServerPassword: "${OPENMRS_PASSWORD}"
+  # This is where you set where the Data is fetched from.
+  fhirServerUrl: "http://isanteplus:8080/openmrs/ws/fhir2/R4"
+  fhirServerUserName: "admin"
+  fhirServerPassword: "Admin123"
 
-  # Sink FHIR server (OpenHIM proxy to SHR) - equivalent to old SINK_URL
-  sinkFhirServerUrl: "${SINK_URL}"
-  sinkUserName: "${SINK_USERNAME}"
-  sinkPassword: "${SINK_PASSWORD}"
+  # This is where you set where the Data is sent to.
+  sinkFhirServerUrl: "http://openhim-core:5001/SHR/fhir"
+  sinkUserName: "shr-pipeline"
+  sinkPassword: "admin"
+  sinkDbConfigPath:
 
-  # Parquet output path (inside the pipeline-dwh volume)
-  dwhRootPrefix: "${PARQUET_PATH:/dwh/pipeline_DWH}"
-  generateParquetFiles: true
+  dwhRootPrefix: "/dwh/pipeline_DWH"
+  generateParquetFiles: false
 
-  # Run incremental pipeline on schedule. Unlike the old streaming-binlog
-  # which was real-time CDC, this polls for changes on a schedule.
-  # Adjust as needed: "*/40 * * * * *" = every 40 seconds, "0 0 * * * *" = hourly
-  incrementalSchedule: "${INCREMENTAL_SCHEDULE:0 0 * * * *}"
-  purgeSchedule: "${PURGE_SCHEDULE:0 30 * * * *}"
-  numOfDwhSnapshotsToRetain: ${NUM_DWH_SNAPSHOTS:2}
+  # Incremental pipeline schedule — "0 0 * * * *" = every hour
+  incrementalSchedule: "0 0 * * * *"
+  purgeSchedule: "0 30 * * * *"
+  numOfDwhSnapshotsToRetain: 2
 
-  # FHIR resources to sync - mapped from enabled entities in the old config.json
-  resourceList: "${RESOURCE_LIST:Patient,Encounter,Observation,Condition,AllergyIntolerance,MedicationRequest,Practitioner,Group}"
+  resourceList: "Patient,Encounter,Observation,Condition,AllergyIntolerance,MedicationRequest,Practitioner,Group"
 
   fhirVersion: "R4"
-  numThreads: -1
+  numThreads: 1
   autoGenerateFlinkConfiguration: true
   rowGroupSizeForParquetFiles: 33554432  # 32mb
+  recursiveDepth: 1
+  structureDefinitionsPath: "classpath:/r4-us-core-definitions"
+  createHiveResourceTables: false
+  createParquetViews: false
 
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics,pipeline-metrics
+        include: health,info,metrics,prometheus,pipeline-metrics
