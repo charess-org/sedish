@@ -85,10 +85,8 @@ function generate_real_certificates() {
         staging_args="--staging"
     fi
     log info "docker run --rm \
-          -p 8083:80 \
-          -p 8443:443 \
+          --network host \
           --name certbot \
-          --network cert-renewal-network \
           -v data-certbot-conf:/etc/letsencrypt/archive/${DOMAIN_NAME} \
           certbot/certbot:v1.23.0 certonly -n \
           --standalone \
@@ -97,10 +95,8 @@ function generate_real_certificates() {
           ${DOMAIN_ARGS[*]} \
           --agree-tos"
     try "docker run --rm \
-          -p 8083:80 \
-          -p 8443:443 \
+          --network host \
           --name certbot \
-          --network cert-renewal-network \
           -v data-certbot-conf:/etc/letsencrypt/archive/${DOMAIN_NAME} \
           certbot/certbot:v1.23.0 certonly -n \
           --standalone \
