@@ -8,7 +8,7 @@ sleep 10
 
 docker-compose -f docker-compose.ports.yml up openhim-config
 
-docker-compose -f docker-compose.ports.yml up -d shr-fhir opencr-fhir opencr-es kafka zookeeper
+docker-compose -f docker-compose.ports.yml up -d shr-fhir opencr-fhir opencr-es
 
 sleep 30
 

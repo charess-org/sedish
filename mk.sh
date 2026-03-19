@@ -59,11 +59,6 @@
 
 
 
-#kafka
-#./instant package remove -n message-bus-kafka --env-file .env
-#./instant package init -n message-bus-kafka --env-file .env
-#./instant package down -n message-bus-kafka --env-file .env
-#./instant package up -n message-bus-kafka --env-file .env
 
 #fhiratastore-hapi-fhir
 #./instant package remove -n fhiratastore-hapi-fhir --env-file .env
