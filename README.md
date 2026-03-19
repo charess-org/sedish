@@ -417,19 +417,25 @@ See the sample `.env` in the [Project Structure](#2-explore-project-structure) s
 ./get-cli.sh linux
 ```
 
-#### Step 8 — Build Docker images
+#### Step 8 — Create required host directories
 ```bash
-./build-custom-images.sh   # builds isanteplus and other custom images
+sudo mkdir -p /backups/elasticsearch
+```
+The Elasticsearch analytics service requires this directory to exist as a bind mount for snapshots.
+
+#### Step 9 — Build Docker images
+```bash
+./build-custom-images.sh   # builds isanteplus-mysql, analytics elasticsearch, and other custom images
 ./build-image.sh           # builds the management/deployment image
 ```
 
-#### Step 9 — Deploy (first time only)
+#### Step 11 — Deploy (first time only)
 ```bash
 ./instant project init --env-file .env
 ```
 This provisions SSL certificates, runs all importers (OpenHIM channels/clients, HAPI FHIR database, etc.), and starts all services. **Use `init` only once per clean environment.**
 
-#### Step 10 — Verify deployment
+#### Step 12 — Verify deployment
 ```bash
 docker service ls
 ```
