@@ -2,10 +2,7 @@ version: '3.9'
 
 services:
   hapi_db_config:
-    # node:18-alpine (was node:erbium-alpine / Node 12). The importer runs `npm i`
-    # which now resolves pg@>=8.21.0; that release requires Node >=16 and uses
-    # optional-chaining syntax Node 12 cannot parse, so the importer crashed at
-    # `require('pg')`. Node 18 satisfies pg's engine requirement.
+    # pg >= 8.21 (resolved by `npm i`) requires Node >= 16.
     image: node:18-alpine
     command: sh -c "cd /importer && ls && npm i && ls && node create-db.js"
     configs:

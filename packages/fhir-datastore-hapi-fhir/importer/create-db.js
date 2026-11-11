@@ -44,11 +44,7 @@ const pool = new Pool({
 
     await Promise.all(newDbs.split(',').map(db => createDb(db)))
   } catch (error) {
-    // Fail loudly. Previously this catch only logged and the process still
-    // exited 0, so a failed CREATE DATABASE looked like success to the instant
-    // tooling and hapi-fhir would then crash-loop on a missing `hapi` DB.
-    // Setting a non-zero exit code makes the importer task report "Failed",
-    // which aborts the deploy with a visible error instead of passing silently.
+    // Non-zero exit marks the importer task Failed so the deploy aborts.
     console.error('Error creating database:', error.message)
     process.exitCode = 1
   } finally {

@@ -141,7 +141,7 @@ dist
 .tmp
 
 backups
-*.bkp.build/
+*.bkp
 
 # per-site CR credentials (see .env.site-clients)
 .env.site-clients
