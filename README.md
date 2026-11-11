@@ -271,7 +271,7 @@ Consolidé is CHARESS-hosted and **read-only**, and MySQL can't JOIN across serv
 runs a **local MySQL** (`pipeline-db`): it syncs `consolidated_db` from Consolidé into that local DB
 (read-only `SELECT`, incremental by `date_updated`), SQLMesh maps it to FHIR there, and a loader
 pushes to OpenCR (identity, Phase 1) + SHR (clinical, Phase 2). Set `CONSOLIDATED_HOST/USER/PASS`
-(the external source). The pipeline image is `ghcr.io/mherman22/sedish-fhir-pipeline` (its own repo;
+(the external source). The pipeline image is `ghcr.io/digi-uw/sedish-fhir-pipeline` (its own repo;
 `PIPELINE_IMAGE=sedish-fhir-pipeline:local` to build it locally). It replaced the earlier
 per-instance pipeline that mirrored the EMR FHIR API directly to the SHR.
 
@@ -780,7 +780,7 @@ sedish/
 └── projects/
     └── isanteplus-db/           # MySQL seed data for iSantePlus
 
-# The consolidated_db→FHIR pipeline lives in its own repo (github.com/mherman22/sedish-fhir-pipeline)
+# The consolidated_db→FHIR pipeline lives in its own repo (github.com/DIGI-UW/sedish-fhir-pipeline)
 # and ships as a GHCR image package the `data-pipeline-consolidated-server` package pulls — not vendored here.
 ```
 

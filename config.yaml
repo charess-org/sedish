@@ -12,7 +12,7 @@ packages:
   - client-registry-opencr
   - emr-isanteplus
   # consolidated_db (EXTERNAL Consolidé server) → FHIR → bundles POSTed to /consolidated/fhir.
-  # Runs the GHCR image package ghcr.io/mherman22/sedish-fhir-pipeline; set CONSOLIDATED_HOST/USER/PASS.
+  # Runs the GHCR image package ghcr.io/digi-uw/sedish-fhir-pipeline; set CONSOLIDATED_HOST/USER/PASS.
   - data-pipeline-consolidated-server
   # OpenHIM mediator that splits /consolidated/fhir bundles: Patient→OpenCR, clinical→SHR.
   - fhir-router-mediator

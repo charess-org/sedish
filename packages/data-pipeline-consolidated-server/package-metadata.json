@@ -6,7 +6,7 @@
   "version": "0.1.0",
   "dependencies": [],
   "environmentVariables": {
-    "PIPELINE_IMAGE": "ghcr.io/mherman22/sedish-fhir-pipeline:main",
+    "PIPELINE_IMAGE": "ghcr.io/digi-uw/sedish-fhir-pipeline:main",
     "PIPELINE_DB_PW": "pipeline",
     "CONSOLIDATED_HOST": "",
     "CONSOLIDATED_PORT": "3306",

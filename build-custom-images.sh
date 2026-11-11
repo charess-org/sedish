@@ -85,7 +85,7 @@ PIPELINE_SRC=".build/sedish-fhir-pipeline"
 if [ -d "$PIPELINE_SRC/.git" ]; then
   git -C "$PIPELINE_SRC" pull --ff-only || true
 else
-  git clone --depth 1 https://github.com/mherman22/sedish-fhir-pipeline.git "$PIPELINE_SRC"
+  git clone --depth 1 https://github.com/DIGI-UW/sedish-fhir-pipeline.git "$PIPELINE_SRC"
 fi
 docker build -t sedish-fhir-pipeline:local "$PIPELINE_SRC"
 
@@ -95,8 +95,8 @@ ROUTER_SRC=".build/fhir-router-mediator"
 if [ -d "$ROUTER_SRC/.git" ]; then
   git -C "$ROUTER_SRC" pull --ff-only || true
 else
-  gh repo clone mherman22/fhir-router-mediator "$ROUTER_SRC" -- --depth 1 \
-    || git clone --depth 1 https://github.com/mherman22/fhir-router-mediator.git "$ROUTER_SRC"
+  gh repo clone DIGI-UW/fhir-router-mediator "$ROUTER_SRC" -- --depth 1 \
+    || git clone --depth 1 https://github.com/DIGI-UW/fhir-router-mediator.git "$ROUTER_SRC"
 fi
 docker build -t fhir-router-mediator:local "$ROUTER_SRC"
 
