@@ -3,7 +3,6 @@ version: '3.9'
 services:
 
   opencr:
-    # itechuw/opencr:main — built from https://github.com/DIGI-UW/client-registry-fork
     image: itechuw/opencr:develop
     build:
       context: .
@@ -11,11 +10,7 @@ services:
     environment:
       - NODE_ENV=docker
       - HAPI_FHIR_URL=http://opencr-fhir:8080/fhir/metadata
-    # itechuw/opencr:main (DIGI-UW/client-registry-fork) writes back to both
-    # resources/Relationships/PatientRelationship.json and config/config_docker.json on startup, so
-    # neither can be a read-only swarm-config mount (EROFS crash). It also loads config from
-    # config_${NODE_ENV}.json = config_docker.json (not config_ro.json). Stage both files read-only
-    # then seed them into their writable image paths in the entrypoint before launching the app.
+    # Copy, don't mount: the app writes to both files on startup and crashes on a read-only config.
     entrypoint:
       - /bin/sh
       - -c
@@ -44,12 +39,7 @@ services:
       restart_policy:
         condition: on-failure
 
-# Config names carry a content digest, the convention the rest of the platform uses and that
-# utils/config-utils.sh implements (config::set_config_digests sets each *_DIGEST from a cksum of the
-# file, docker::cleanup_stale_configs removes the superseded objects afterwards). Swarm configs are
-# immutable, so with a fixed name an edited file could never reach the service: docker stack deploy
-# reused the existing object and the change was silently ignored, which is why the biometric fhirpath
-# needed the service and its configs removed by hand to take effect.
+# Keep the digest suffix: swarm configs are immutable, so a fixed name never picks up an edited file.
 configs:
   config.json:
     file: ./config/config.json

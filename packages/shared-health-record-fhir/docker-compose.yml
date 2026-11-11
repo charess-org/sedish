@@ -2,8 +2,6 @@ version: '3.8'
 
 services:
   shr:
-    # Published from DIGI-UW/shared-health-record @ develop. Set SHR_IMAGE=shared-health-record:local
-    # to run the image build-custom-images.sh builds instead.
     image: ${SHR_IMAGE:-itechuw/shared-health-record:develop}
     networks:
       - openhim

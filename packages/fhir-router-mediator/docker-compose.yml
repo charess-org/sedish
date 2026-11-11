@@ -1,22 +1,15 @@
 version: "3.9"
 
-# OpenHIM mediator that routes a FHIR transaction Bundle by resource type:
-# Patient -> OpenCR (/CR/fhir), clinical -> SHR (/SHR/fhir). The data pipeline POSTs bundles to
-# the OpenHIM channel /consolidated/fhir, which forwards here (host `fhir-router`, port 3000).
-# The channel itself is defined in the interoperability-layer-openhim importer config.
+# Service name and port must match the /consolidated/fhir route in the OpenHIM importer config.
 services:
   fhir-router:
-    # Published by the DIGI-UW/fhir-router-mediator repo's CI.
     image: ${FHIR_ROUTER_IMAGE:-ghcr.io/digi-uw/fhir-router-mediator:main}
     environment:
       PORT: "3000"
-      # downstream channels (through OpenHIM) + the one client (role emr) used for both
       CR_URL: ${CR_URL:-http://openhim-core:5001/CR/fhir}
       SHR_URL: ${SHR_URL:-http://openhim-core:5001/SHR/fhir}
       UPSTREAM_USERNAME: ${OPENHIM_USER:-consolidated}
-      # This mediator's own OpenHIM client id — OpenCR tags our writes with it. Records tagged by
-      # any OTHER client id are live-feed-owned and only enriched, never replaced. Must match the
-      # client the router authenticates as (OPENHIM_USER).
+      # Must equal OPENHIM_USER: records tagged by any other client are enriched, never replaced.
       SELF_CLIENT_ID: ${OPENHIM_USER:-consolidated}
       UPSTREAM_PASSWORD: ${OPENHIM_PASS:-consolidated}
     networks: [openhim]

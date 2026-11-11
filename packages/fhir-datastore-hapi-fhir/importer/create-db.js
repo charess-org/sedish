@@ -23,7 +23,6 @@ const pool = new Pool({
     client = await pool.connect()
 
     const createDb = async db => {
-      //Check db exists before creating
       const result = await client.query('SELECT 1 FROM pg_database WHERE datname = $1', [db])
 
       if (!result.rows.length) {

@@ -72,12 +72,9 @@ docker build -t isanteplus-mysql:5.7.44 ./projects/isanteplus-db
 # Build custom Elasticsearch image with phonetic + string-similarity-scoring plugins
 docker build -t docker.elastic.co/elasticsearch/elasticsearch:local ./packages/analytics-datastore-elastic-search
 
-# Build the OpenCR Client Registry Elasticsearch image (ES 7.9.1 + string-similarity-scoring v0.0.6),
-# referenced as opencr-es:local by packages/client-registry-opencr/docker-compose-es.yml.
+# Tag must match the opencr-es image in packages/client-registry-opencr/docker-compose-es.yml.
 docker build -t opencr-es:local ./packages/client-registry-opencr/docker/opencr-es
 
-# Build the SEDISH FHIR pipeline image locally from its (public) repo.
-# The pipeline lives in its own repo (not vendored here); clone/refresh then build.
 PIPELINE_SRC=".build/sedish-fhir-pipeline"
 if [ -d "$PIPELINE_SRC/.git" ]; then
   git -C "$PIPELINE_SRC" pull --ff-only || true
@@ -86,8 +83,6 @@ else
 fi
 docker build -t sedish-fhir-pipeline:local "$PIPELINE_SRC"
 
-# Build the FHIR Router mediator image locally from its repo (private — clone via gh auth).
-# Only needed when FHIR_ROUTER_IMAGE=fhir-router-mediator:local; the default pulls from GHCR.
 ROUTER_SRC=".build/fhir-router-mediator"
 if [ -d "$ROUTER_SRC/.git" ]; then
   git -C "$ROUTER_SRC" pull --ff-only || true
@@ -97,9 +92,6 @@ else
 fi
 docker build -t fhir-router-mediator:local "$ROUTER_SRC"
 
-# Build the Shared Health Record (SHR) image locally from its repo (private — clone via gh auth),
-# develop branch. Only needed when SHR_IMAGE=shared-health-record:local; the default pulls
-# itechuw/shared-health-record:develop from Docker Hub.
 SHR_SRC=".build/shared-health-record"
 if [ -d "$SHR_SRC/.git" ]; then
   git -C "$SHR_SRC" fetch --depth 1 origin develop && git -C "$SHR_SRC" reset --hard origin/develop || true

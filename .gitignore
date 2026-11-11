@@ -143,11 +143,9 @@ dist
 backups
 *.bkp
 
-# per-site CR credentials (see .env.site-clients)
+# Per-site CR credentials; never commit.
 .env.site-clients
 
-# Local build workspace: cloned sources and docker build contexts (build-custom-images.sh)
 .build/
 
-# Working notes and runbooks: kept locally, not carried in the PR
 docs/

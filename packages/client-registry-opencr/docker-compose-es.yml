@@ -2,8 +2,6 @@ version: "3.9"
 
 services:
   opencr-es:
-    # Self-built from docker/opencr-es (ES 7.9.1 + vendored string-similarity-scoring v0.0.6) by
-    # build-custom-images.sh; stack deploy ignores build:, so run that script first.
     image: opencr-es:local
     build:
       context: ./docker/opencr-es

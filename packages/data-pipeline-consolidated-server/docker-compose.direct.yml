@@ -1,25 +1,21 @@
 version: "3.8"
 
-# DIRECT mode (write access to Consolidé) — SQLMesh runs on Consolidé itself and writes the
-# fhir/sqlmesh/sqlmesh__fhir schemas there; no local copy. CONSOLIDATED_* is the write-capable user.
-# To use: cp docker-compose.direct.yml docker-compose.yml, set swarm.sh SERVICE_NAMES to
-# (fhir-pipeline), then ./build-image.sh. Schemas must be pre-created (ENSURE_DBS=0).
 services:
   fhir-pipeline:
     image: ${PIPELINE_IMAGE}
     environment:
-      FHIR_DB_HOST: ${CONSOLIDATED_HOST}        # Consolidé is the SQLMesh DB (source + output)
+      FHIR_DB_HOST: ${CONSOLIDATED_HOST}
       FHIR_DB_PORT: ${CONSOLIDATED_PORT:-3306}
       FHIR_DB_USER: ${CONSOLIDATED_USER}
       FHIR_DB_PASS: ${CONSOLIDATED_PASS}
       FHIR_DB_NAME: ${FHIR_DB_NAME:-fhir}
-      FHIR_TEST_DB: ""                          # no test gateway in production
-      ENSURE_DBS: "0"                           # schemas pre-created by CHARESS; don't CREATE
-      STATE_DB: ${FHIR_DB_NAME:-fhir}           # loader state lives inside fhir (no extra schema)
+      FHIR_TEST_DB: ""
+      # Keep 0: the schemas are pre-created on Consolidé.
+      ENSURE_DBS: "0"
+      STATE_DB: ${FHIR_DB_NAME:-fhir}
       OPENHIM_USER: ${OPENHIM_USER:-consolidated}
       OPENHIM_PASS: ${OPENHIM_PASS:-consolidated}
-      # FHIR system URIs / attribute for the SQLMesh @VAR() mappings (see docker-compose.yml).
-      # Empty falls back to the canonical SEDISH value so an unset var never blanks the system.
+      # These systems must match OpenCR config.json and SHR config.json (mpiSystem, fpnidSystem).
       SQLMESH__VARIABLES__NATIONAL_ID_SYSTEM: ${NATIONAL_ID_SYSTEM:-http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code}
       SQLMESH__VARIABLES__SOURCE_KEY_SYSTEM: ${SOURCE_KEY_SYSTEM:-http://sedish-haiti.org/fhir/source-key}
       SQLMESH__VARIABLES__MSPP_SITE_SYSTEM: ${MSPP_SITE_SYSTEM:-http://sedish-haiti.org/fhir/mspp-site}

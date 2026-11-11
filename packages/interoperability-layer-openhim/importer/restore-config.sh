@@ -1,14 +1,5 @@
 #!/usr/bin/env bash
-#
-# Seed OpenHIM's channels, clients and users straight into Mongo from openhim-import.json.
-#
-# The packaged config importer POSTs the same file through the OpenHIM API as root@openhim.org. Since
-# Keycloak took over identity in v8 that account has no password hash, so the importer gets 401 and exits
-# 1 on every deploy — which is survivable while the Mongo volume persists and fatal the moment it does
-# not. This applies the same file without the API.
-#
 # Usage:  ./restore-config.sh [mongo-container]
-#
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -52,7 +43,6 @@ var added = { users: 0, passports: 0, clients: 0, channels: 0 };
 var owner = db.users.findOne({}) || {};
 (d.Channels || []).forEach(function (c) {
   if (db.channels.findOne({ name: c.name, urlPattern: c.urlPattern })) { return; }
-  // Fields the API would have stamped on POST.
   c.updatedBy = c.updatedBy || {
     id: owner._id,
     name: owner.firstname ? (owner.firstname + " " + owner.surname) : "config importer"

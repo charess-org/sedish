@@ -43,8 +43,7 @@ set_property() {
   echo "[post-start] Set ${prop} = ${value}"
 }
 
-# MPI client credentials — per-facility OpenHIM client, used for the demographics feed to OpenCR
-# and patient search. FhirMpiClientServiceImpl uses sendingApplication as username, authtoken as password.
+# FhirMpiClientServiceImpl sends sendingApplication as the OpenHIM username and authtoken as the password.
 set_property "mpi-client.msg.sendingApplication" "${FACILITY}"
 set_property "mpi-client.security.authtoken" "${FACILITY}"
 
