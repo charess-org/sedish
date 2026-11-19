@@ -266,6 +266,8 @@ Each HIE component is deployed as a package. Use the `instant` CLI to manage the
 
 ## EMR → SHR pipeline
 
+Everything this path needs configured, on the HIE host and on each iSantePlus instance, is in [CONFIGURATION.md](CONFIGURATION.md).
+
 The EMR → SHR path is the **consolidated → FHIR pipeline**, the `data-pipeline-consolidated-server` package.
 Consolidé is CHARESS-hosted and **read-only**, and MySQL can't JOIN across servers, so the package
 runs a **local MySQL** (`pipeline-db`): it syncs `consolidated_db` from Consolidé into that local DB
