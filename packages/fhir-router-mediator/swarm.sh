@@ -4,7 +4,8 @@ declare ACTION=""
 declare MODE=""
 declare COMPOSE_FILE_PATH=""
 declare UTILS_PATH=""
-declare STACK="pipeline"
+declare SERVICE_NAMES=()
+declare STACK="fhir-router-mediator"
 
 function init_vars() {
   ACTION=$1
@@ -17,10 +18,15 @@ function init_vars() {
 
   UTILS_PATH="${COMPOSE_FILE_PATH}/../utils"
 
+  SERVICE_NAMES=(
+    "fhir-router"
+  )
+
   readonly ACTION
   readonly MODE
   readonly COMPOSE_FILE_PATH
   readonly UTILS_PATH
+  readonly SERVICE_NAMES
   readonly STACK
 }
 
@@ -32,38 +38,16 @@ function import_sources() {
 }
 
 function initialize_package() {
-
-
-  # if [ "${MODE}" == "dev" ]; then
-  #   log info "Running package in DEV mode"
-  #   postgres_dev_compose_filename="docker-compose-postgres.dev.yml"
-  #   hapi_fhir_dev_compose_filename="docker-compose.dev.yml"
-  # else
-  log info "Running package in PROD mode"
-  #fi
-
-  # if [ "${CLUSTERED_MODE}" == "true" ]; then
-  #   postgres_cluster_compose_filename="docker-compose-postgres.cluster.yml"
-  # fi
-
   (
-
-    docker::deploy_service "$STACK" "${COMPOSE_FILE_PATH}" "docker-compose.yml" 
-  ) ||
-    {
-      log error "Failed to deploy package"
-      exit 1
-    }
+    docker::deploy_service "$STACK" "${COMPOSE_FILE_PATH}" "docker-compose.yml"
+  ) || {
+    log error "Failed to deploy package"
+    exit 1
+  }
 }
 
 function destroy_package() {
   docker::stack_destroy "$STACK"
-
-  if [[ "${CLUSTERED_MODE}" == "true" ]]; then
-    log warn "Volumes are only deleted on the host on which the command is run. Postgres volumes on other nodes are not deleted"
-  fi
-
-  docker::prune_configs "pipeline"
 }
 
 main() {
@@ -71,11 +55,7 @@ main() {
   import_sources
 
   if [[ "${ACTION}" == "init" ]] || [[ "${ACTION}" == "up" ]]; then
-    if [[ "${CLUSTERED_MODE}" == "true" ]]; then
-      log info "Running package in Cluster node mode"
-    else
-      log info "Running package in Single node mode"
-    fi
+    log info "Running package in Single node mode"
 
     initialize_package
   elif [[ "${ACTION}" == "down" ]]; then
@@ -84,6 +64,7 @@ main() {
     docker::scale_services "$STACK" 0
   elif [[ "${ACTION}" == "destroy" ]]; then
     log info "Destroying package"
+
     destroy_package
   else
     log error "Valid options are: init, up, down, or destroy"

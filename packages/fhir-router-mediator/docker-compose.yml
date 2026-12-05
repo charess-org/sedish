@@ -1,0 +1,23 @@
+version: "3.9"
+
+# Service name and port must match the /consolidated/fhir route in the OpenHIM importer config.
+services:
+  fhir-router:
+    image: ${FHIR_ROUTER_IMAGE:-ghcr.io/digi-uw/fhir-router-mediator:main}
+    environment:
+      PORT: "3000"
+      CR_URL: ${CR_URL:-http://openhim-core:5001/CR/fhir}
+      SHR_URL: ${SHR_URL:-http://openhim-core:5001/SHR/fhir}
+      UPSTREAM_USERNAME: ${OPENHIM_USER:-consolidated}
+      # Must equal OPENHIM_USER: records tagged by any other client are enriched, never replaced.
+      SELF_CLIENT_ID: ${OPENHIM_USER:-consolidated}
+      UPSTREAM_PASSWORD: ${OPENHIM_PASS:-consolidated}
+    networks: [openhim]
+    deploy:
+      replicas: 1
+      restart_policy: { condition: any }
+
+networks:
+  openhim:
+    name: openhim_public
+    external: true

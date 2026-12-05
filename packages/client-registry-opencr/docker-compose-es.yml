@@ -2,7 +2,10 @@ version: "3.9"
 
 services:
   opencr-es:
-    image: intrahealth/elasticsearch:latest
+    image: opencr-es:local
+    build:
+      context: ./docker/opencr-es
+      dockerfile: Dockerfile
     restart: unless-stopped
     environment:
       - node.name=es01

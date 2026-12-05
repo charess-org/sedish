@@ -7,7 +7,8 @@ services:
       POSTGRES_MULTIPLE_DATABASES: opencr,shr
       POSTGRES_PASSWORD: postgres
     volumes:
-      - /var/lib/postgresql/data/
+      # Keep this volume named: an anonymous one comes back empty on redeploy and wipes the registry.
+      - opencr-postgres-data:/var/lib/postgresql/data/
   
     configs:
       - target: /docker-entrypoint-initdb.d/multiple-db.sh
@@ -16,6 +17,9 @@ services:
     networks:
       opencr:
       default:
+
+volumes:
+  opencr-postgres-data:
 
 configs:
   multiple-db.sh:

@@ -85,6 +85,10 @@
       "displayName": "Shared Health Record"
     },
     {
+      "id": "consolidated",
+      "displayName": "Consolidated Server"
+    },
+    {
       "id": "shr-pipeline",
       "displayName": "SHR Pipeline"
     },
@@ -95,10 +99,25 @@
     {
       "id": "cr",
       "displayName": "Client Registry"
+    },
+    {
+      "id": "isanteplus-73106",
+      "displayName": "Ste Hélène (73106)"
+    },
+    {
+      "id": "isanteplus-54111",
+      "displayName": "Sainte Claire d'Assise (54111)"
+    },
+    {
+      "id": "isanteplus-75101",
+      "displayName": "Ste Anne (75101)"
     }
   ],
   "matching": {
-    "tool": "elasticsearch"
+    "tool": "elasticsearch",
+    "boostMode": "replace",
+    "__comment_boostMode": "Score on the decision rules alone; upstream's default is 'sum', which adds Elasticsearch's unbounded BM25 relevance so a candidate failing a required field can still auto-link. Thresholds in decisionRules.json are calibrated to this setting.",
+    "__comment_autoMatchPatientWithHumanAdjudTag": "Deliberately absent, which OpenCR reads as false: once a record carries the humanAdjudication tag (set by /resolve-match-issue when a flag is cleared, and by /break-match), automatic matching will never move its golden link again - new matches surface as conflicts for a person to look at. Setting it true lets automation overrule that, including a deliberate break-match, which is the false merge this whole ruleset is shaped to avoid. Not exposed in mediator.json's configDefs on purpose: it must not become a one-click toggle in the OpenHIM console. Note that the OpenHIM push replaces this whole matching struct at runtime, so a value set only here would be dropped anyway - false and absent behave identically, so this stays a comment rather than a key."
   },
   "systems": {
     "CRBaseURI": "http://openclientregistry.org/fhir",
@@ -108,13 +127,9 @@
         "http://clientregistry.org/openmrs",
         "urn:ietf:rfc:3986",
         "LOCAL",
-        "http://isanteplus.org/openmrs/fhir2/3-isanteplus-id",
-        "http://isanteplus.sedish-haiti.org/openmrs/fhir2/3-isanteplus-id",
-        "http://isanteplusdemo.com/openmrs/fhir2/3-isanteplus-id",
-        "http://isanteplus.hup.com/openmrs/fhir2/3-isanteplus-id",
-        "http://isanteplus.npfs.com/openmrs/fhir2/3-isanteplus-id",
-        "http://isanteplus.hueh.com/openmrs/fhir2/3-isanteplus-id"
+        "http://sedish-haiti.org/fhir/source-key"
       ],
+      "__comment_displayname": "internalid is the per-record registration handle; for SEDISH that is the source-key (present on 100% of records). 5-code-national and 6-biometrics were removed from this list so CRUX labels them via their own blocks (National ID / National FP ID) instead of all showing as 'Internal ID'. The decision rules match by fhirpath/system, so this display-only split does not affect matching.",
       "displayName": "Internal ID"
     },
     "nationalid": {
@@ -138,6 +153,20 @@
       ],
       "displayName": "ART Number"
     },
+    "codest": {
+      "uri": [
+        "http://isanteplus.org/openmrs/fhir2/4-code-st",
+        "http://isanteplus.org/openmrs/fhir2/6-code-st"
+      ],
+      "displayName": "Code ST",
+      "__comment": "6-code-st is the system our sites actually emit; the pre-existing 4-code-st matches no record. Display-only: adding a per-facility id here (never to internalid, whose uris are upsert handles) cannot fuse patients across sites."
+    },
+    "isanteplusid": {
+      "uri": [
+        "http://isanteplus.org/openmrs/fhir2/3-isanteplus-id"
+      ],
+      "displayName": "iSantePlus ID"
+    },
     "codepc": {
       "uri": [
         "http://isanteplus.org/openmrs/fhir2/9-code-pc",
@@ -147,9 +176,15 @@
     },
     "biometricnational": {
       "uri": [
-        "http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code"
+        "http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code",
+        "http://isanteplus.sedish-haiti.org/openmrs/fhir2/6-biometrics-national-reference-code",
+        "http://isanteplusdemo.com/openmrs/fhir2/6-biometrics-national-reference-code",
+        "http://isanteplus.hup.com/openmrs/fhir2/6-biometrics-national-reference-code",
+        "http://isanteplus.npfs.com/openmrs/fhir2/6-biometrics-national-reference-code",
+        "http://isanteplus.hueh.com/openmrs/fhir2/6-biometrics-national-reference-code"
       ],
-      "displayName": "Biometrics National Reference Code"
+      "displayName": "National FP ID",
+      "__comment": "Every iSantePlus deployment host for the biometric code, mirroring nationalid above. Display only; matching is driven by the fhirpath in decisionRules.json and the espath in PatientRelationship.json, which carry the same list and must be kept in step with it."
     },
     "brokenMatch": {
       "uri": "http://clientregistry.org/brokenMatch"

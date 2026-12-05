@@ -39,7 +39,7 @@ A Docker Swarm-based Health Information Exchange (HIE) for Haiti, built on [Inst
 | [OpenHIM](http://openhim.org/) | `jembi/openhim-core:v8.5.0` | Interoperability layer — routes, logs, and secures all data exchange |
 | [OpenCR](https://github.com/intrahealth/client-registry) | `itechuw/opencr` | Master Patient Index (MPI) — de-duplicates patient identities |
 | [HAPI FHIR](https://hapifhir.io/) | `jembi/hapi:v7.0.3-wget` | FHIR R4 data store — Shared Health Record (SHR) |
-| [SHR Mediator](https://github.com/DIGI-UW/shared-health-record) | `itechuw/shared-health-record:main` | Proxies FHIR requests to HAPI FHIR with validation |
+| [SHR Mediator](https://github.com/DIGI-UW/shared-health-record) | `itechuw/shared-health-record:develop` | Proxies FHIR requests to HAPI FHIR with validation |
 | [Keycloak](https://www.keycloak.org/) | `keycloak/keycloak:20.0` | Identity and access management (SSO) |
 | [Nginx](https://nginx.org/) | `nginx:stable` | Reverse proxy with Let's Encrypt SSL |
 | Monitoring | Grafana + Prometheus + Loki | Dashboards, metrics, and log aggregation |
@@ -102,8 +102,8 @@ Copy `.env.hie` to `.env` and configure at minimum:
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `DOMAIN_NAME` | Base domain for all services | `sedishtest.live` |
-| `SUBDOMAINS` | Comma-separated list of all subdomains | `opencr.sedishtest.live,openhimconsole.sedishtest.live,...` |
+| `DOMAIN_NAME` | Base domain for all services | `haitihie.uwdigi.org` |
+| `SUBDOMAINS` | Comma-separated list of all subdomains | `opencr.haitihie.uwdigi.org,openhimconsole.haitihie.uwdigi.org,...` |
 | `RENEWAL_EMAIL` | Email for Let's Encrypt notifications | `admin@example.com` |
 | `STAGING` | Set to `false` for production SSL certs | `false` |
 | `INSECURE` | Set to `false` to enable HTTPS | `false` |
@@ -138,7 +138,7 @@ Each iSantePlus instance has its own MySQL database (`openmrs`, `openmrs2`, `ope
 
 1. **Sequence offsets**: Each database starts its idgen sequence at a different value (instance 1 at 100000, instance 2 at 200000, etc.) so generated IDs never overlap.
 
-2. **Unique FHIR system URIs**: Each instance has a unique `mpi-client.pid.local` value (e.g., `http://hueh.sedishtest.live/ws/fhir2/pid/openmrsid/`) so OpenCR can distinguish patient sources even if IDs were to collide.
+2. **Unique FHIR system URIs**: Each instance has a unique `mpi-client.pid.local` value (e.g., `http://hueh.haitihie.uwdigi.org/ws/fhir2/pid/openmrsid/`) so OpenCR can distinguish patient sources even if IDs were to collide.
 
 Both are configured automatically by `projects/isanteplus-db/initdb/20-configure-per-instance.sh` during fresh database initialization. The `FACILITY_NAMES` env var controls the mapping (default: `hueh,lapaix,ofatma,fsc`).
 
@@ -177,8 +177,7 @@ Or deploy per-package in dependency order:
 ./instant package init -n client-registry-opencr --env-file .env
 ./instant package init -n shared-health-record-fhir --env-file .env
 ./instant package init -n emr-isanteplus --env-file .env
-# Wait 10-15 min for iSantePlus to boot before deploying pipelines
-./instant package init -n data-pipeline-isanteplus --env-file .env
+./instant package init -n data-pipeline-consolidated-server --env-file .env   # consolidated → FHIR → OpenCR/SHR
 ```
 
 ### Option B: Manual deployment (docker stack)
@@ -215,8 +214,8 @@ docker stack deploy -c packages/shared-health-record-fhir/docker-compose.yml sha
 # 7. iSantePlus EMR (needs mysql + openhim — takes 10-15 min to boot)
 docker stack deploy -c packages/emr-isanteplus/docker-compose.yml isanteplus
 
-# 8. FHIR Data Pipelines (needs isanteplus + openhim + hapi-fhir — deploy LAST)
-docker stack deploy -c packages/data-pipeline-isanteplus/docker-compose.yml pipeline
+# 8. EMR → SHR: the consolidated → FHIR pipeline package (set CONSOLIDATED_HOST/USER/PASS first)
+./instant package init -n data-pipeline-consolidated-server --env-file .env
 
 # 9. Verify all services are up
 docker service ls --format 'table {{.Name}}\t{{.Replicas}}'
@@ -262,69 +261,27 @@ Each HIE component is deployed as a package. Use the `instant` CLI to manage the
 - **`init` vs `up`**: Use `init` only for first-time deployment or after wiping data. Use `up` for restarts.
 - **HAPI FHIR**: Always run `./packages/fhir-datastore-hapi-fhir/post-deploy.sh` after deploying or updating HAPI FHIR. This adds the `reverse-proxy_public` network (for SHR browser access) and sets referential integrity + placeholder target settings. The instant CLI reads compose files from the jembi/platform base image, which doesn't include our HAPI FHIR overrides — this script applies them.
 - **OpenHIM**: If MongoDB was wiped, use `init` (not `up`) to re-run the config importer.
-- **Pipeline resource order**: The data pipeline syncs resources in the order defined in `resourceList` in `application-isanteplus*.yaml`. Referenced resources (Practitioner, Location) must come before resources that reference them (Encounter, Observation) to avoid referential integrity errors.
 
 ---
 
-## FHIR Data Pipeline Management
+## EMR → SHR pipeline
 
-Each iSantePlus instance has its own dedicated pipeline that syncs FHIR resources to the SHR. Pipelines run on a schedule (incremental sync every hour) and can be managed from the terminal.
+Everything this path needs configured, on the HIE host and on each iSantePlus instance, is in [CONFIGURATION.md](CONFIGURATION.md).
 
-### Architecture
-
-```
-pipeline-isanteplus1 → http://isanteplus:8080/openmrs/ws/fhir2/R4   → SHR (via OpenHIM)
-pipeline-isanteplus2 → http://isanteplus2:8080/openmrs/ws/fhir2/R4  → SHR (via OpenHIM)
-```
-
-Schedules are staggered to avoid concurrent writes:
-- Pipeline 1: runs at `:00` (top of hour)
-- Pipeline 2: runs at `:30` (half hour)
-
-### Check pipeline status
+The EMR → SHR path is the **consolidated → FHIR pipeline**, the `data-pipeline-consolidated-server` package.
+Consolidé is CHARESS-hosted and **read-only**, and MySQL can't JOIN across servers, so the package
+runs a **local MySQL** (`pipeline-db`): it syncs `consolidated_db` from Consolidé into that local DB
+(read-only `SELECT`, incremental by `date_updated`), SQLMesh maps it to FHIR there, and a loader
+pushes to OpenCR (identity, Phase 1) + SHR (clinical, Phase 2). Set `CONSOLIDATED_HOST/USER/PASS`
+(the external source). The pipeline image is `ghcr.io/digi-uw/sedish-fhir-pipeline` (its own repo;
+`PIPELINE_IMAGE=sedish-fhir-pipeline:local` to build it locally). It replaced the earlier
+per-instance pipeline that mirrored the EMR FHIR API directly to the SHR.
 
 ```bash
-# List pipeline services
-docker service ls -f name=pipeline
-
-# Check last run time and next scheduled run
-docker service logs pipeline_pipeline-isanteplus1 --tail 5
-docker service logs pipeline_pipeline-isanteplus2 --tail 5
+cp .env.example .env   # set CONSOLIDATED_HOST/USER/PASS (the Consolidé MySQL)
+./instant package init -n data-pipeline-consolidated-server --env-file .env
+docker service logs -f data-pipeline-consolidated-server_fhir-pipeline
 ```
-
-### Trigger a pipeline run manually
-
-```bash
-# Full run (re-syncs all resources)
-docker exec $(docker ps -q -f name=pipeline_pipeline-isanteplus1) \
-  curl -s -X POST http://localhost:8080/run -F "runMode=FULL"
-
-# Incremental run (only changed resources since last run)
-docker exec $(docker ps -q -f name=pipeline_pipeline-isanteplus2) \
-  curl -s -X POST http://localhost:8080/run -F "runMode=INCREMENTAL"
-```
-
-### Check pipeline logs for errors
-
-```bash
-# Check for errors in a specific pipeline
-docker service logs pipeline_pipeline-isanteplus1 2>&1 | grep -i "error\|fail\|409" | tail -20
-
-# Check SHR mediator for MPI resolution activity
-docker service logs shared-health-record_shr 2>&1 | grep -i "MPI resolved" | tail -10
-```
-
-### Restart a pipeline
-
-```bash
-docker service update --force pipeline_pipeline-isanteplus1
-```
-
-### Adding a pipeline for a new iSantePlus instance
-
-1. Create `packages/data-pipeline-isanteplus/config/application-isanteplusN.yaml` — copy from an existing config and change `fhirServerUrl` to point at the new instance
-2. Add the new service to `packages/data-pipeline-isanteplus/docker-compose.yml`
-3. Stagger the `incrementalSchedule` to avoid overlap with other pipelines
 
 ---
 
@@ -782,8 +739,8 @@ print(f'passwordHash: {hash_val}')
 
 | File | Field |
 |------|-------|
-| `packages/data-pipeline-isanteplus/config/application.yaml` | `sinkUserName` / `sinkPassword` |
 | `packages/interoperability-layer-openhim/importer/volume/openhim-import.json` | Client `passwordHash` / `passwordSalt` |
+| `packages/data-pipeline-consolidated-server` env | `CONSOLIDATED_*` (external read-only Consolidé) + `OPENHIM_USER/PASS` (one client, both channels); a local `pipeline-db` holds the synced copy + `fhir` output |
 
 ---
 
@@ -816,22 +773,17 @@ sedish/
 │   │   ├── Dockerfile            # Custom image with post-start.sh
 │   │   ├── config/post-start.sh  # Auto-configures xds-sender on boot
 │   │   └── docker-compose.yml    # Service definitions for all instances
-│   ├── data-pipeline-isanteplus/  # FHIR data pipelines (one per instance)
-│   │   ├── config/application-isanteplus1.yaml  # Pipeline 1 → isanteplus
-│   │   ├── config/application-isanteplus2.yaml  # Pipeline 2 → isanteplus2
-│   │   └── docker-compose.yml
 │   ├── client-registry-opencr/   # OpenCR
 │   ├── database-postgres/        # PostgreSQL
 │   ├── database-mysql/           # MySQL
 │   ├── identity-access-manager-keycloak/ # Keycloak
-│   └── monitoring/               # Grafana + Prometheus + Loki
+│   ├── monitoring/               # Grafana + Prometheus + Loki
+│   └── data-pipeline-consolidated-server/     # Consolidé → FHIR → OpenCR/SHR (pulls the GHCR image package)
 └── projects/
-    └── isanteplus-db/            # MySQL seed data for iSantePlus
-        ├── Dockerfile            # Custom MySQL image
-        └── initdb/
-            ├── 10-create-dbs.sh  # Creates openmrs, openmrs2, ... databases
-            ├── 20-configure-per-instance.sh  # Sets sequence offsets + unique URIs
-            └── isanteplus-db.sql # Base SQL dump (Git LFS)
+    └── isanteplus-db/           # MySQL seed data for iSantePlus
+
+# The consolidated_db→FHIR pipeline lives in its own repo (github.com/DIGI-UW/sedish-fhir-pipeline)
+# and ships as a GHCR image package the `data-pipeline-consolidated-server` package pulls — not vendored here.
 ```
 
 ---

@@ -142,3 +142,10 @@ dist
 
 backups
 *.bkp
+
+# Per-site CR credentials; never commit.
+.env.site-clients
+
+.build/
+
+docs/

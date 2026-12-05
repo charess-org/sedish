@@ -1,0 +1,51 @@
+version: "3.8"
+
+services:
+  pipeline-db:
+    image: mysql:8.0
+    # The copied iSantePlus data has zero-dates that strict SQL mode rejects.
+    command: ["--sql-mode="]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${PIPELINE_DB_PW:-pipeline}
+    volumes:
+      - pipeline-db-data:/var/lib/mysql
+    networks: [pipeline]
+    deploy:
+      replicas: 1
+      restart_policy: { condition: any }
+
+  fhir-pipeline:
+    image: ${PIPELINE_IMAGE:-ghcr.io/digi-uw/sedish-fhir-pipeline:main}
+    environment:
+      FHIR_DB_HOST: pipeline-db
+      FHIR_DB_PORT: "3306"
+      FHIR_DB_USER: root
+      FHIR_DB_PASS: ${PIPELINE_DB_PW:-pipeline}
+      FHIR_DB_NAME: ${FHIR_DB_NAME:-fhir}
+      SRC_HOST: ${CONSOLIDATED_HOST}
+      SRC_PORT: ${CONSOLIDATED_PORT:-3306}
+      SRC_USER: ${CONSOLIDATED_USER}
+      SRC_PASS: ${CONSOLIDATED_PASS}
+      OPENHIM_USER: ${OPENHIM_USER:-consolidated}
+      OPENHIM_PASS: ${OPENHIM_PASS:-consolidated}
+      RECONCILE_RETRACT_EVERY: ${RECONCILE_RETRACT_EVERY:-3600}
+      # These systems must match OpenCR config.json and SHR config.json (mpiSystem, fpnidSystem).
+      SQLMESH__VARIABLES__NATIONAL_ID_SYSTEM: ${NATIONAL_ID_SYSTEM:-http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code}
+      SQLMESH__VARIABLES__SOURCE_KEY_SYSTEM: ${SOURCE_KEY_SYSTEM:-http://sedish-haiti.org/fhir/source-key}
+      SQLMESH__VARIABLES__MSPP_SITE_SYSTEM: ${MSPP_SITE_SYSTEM:-http://sedish-haiti.org/fhir/mspp-site}
+      SQLMESH__VARIABLES__DRUG_SYSTEM: ${DRUG_SYSTEM:-http://isanteplus.org/openmrs/drug}
+      SQLMESH__VARIABLES__PHONE_ATTRIBUTE_NAME: ${PHONE_ATTRIBUTE_NAME:-Telephone Number}
+    networks: [openhim, pipeline]
+    depends_on: [pipeline-db]
+    deploy:
+      replicas: 1
+      restart_policy: { condition: any }
+
+networks:
+  openhim:
+    name: openhim_public
+    external: true
+  pipeline:
+
+volumes:
+  pipeline-db-data:

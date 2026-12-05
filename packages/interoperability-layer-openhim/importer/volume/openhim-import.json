@@ -1,34 +1,4 @@
 {
-  "Users": [
-    {
-      "provider": "token",
-      "groups": [
-        "admin"
-      ],
-      "firstname": "Super",
-      "surname": "User",
-      "email": "root@openhim.org",
-      "expiry": null,
-      "locked": false,
-      "token": null,
-      "tokenType": null,
-      "password": "$2b$10$p4P.WSJEKJJzIfJoM147ReSIZ0lzmQXN/vndiyyJLY82WawY9FHfS"
-    }
-  ],
-  "Passports": [
-    {
-      "protocol": "local",
-      "email": "root@openhim.org",
-      "password": "$2a$10$qvja1lAaItmcZolkoKCPn.9EXY2b8s9dTlUFx36Q7ey0rieXXnxVC"
-    },
-    {
-      "protocol": "token",
-      "email": "root@openhim.org",
-      "passwordHash": "c5e14f0062bfac45bf20f0fcf0403e758a2233756e40e7b328e1f10dfef3d8ba57c2bf230ee9fd627956fbb4e57fab7e32efe108db76d515f1f61f6b853ffba3",
-      "passwordAlgorithm": "sha512",
-      "passwordSalt": "c5f2a9fd7907e1a1c6658841426e6f5d"
-    }
-  ],
   "Clients": [
     {
       "roles": [
@@ -43,13 +13,13 @@
     },
     {
       "roles": [
-        "pipeline"
+        "emr"
       ],
-      "clientID": "shr-pipeline",
-      "name": "shr-pipeline",
+      "clientID": "consolidated",
+      "name": "Consolidated Server",
       "passwordAlgorithm": "sha512",
-      "passwordSalt": "a3d28f95fa476a64ab72a60db496845e",
-      "passwordHash": "5c1e5cc3f3ea5e4590a681de9253e11defc8053c1ebf8dd8881f5b92eef997d826236304a3f4b3a0f9c4977ec466db80b5dc54b034b4bf26ceba3a66d8647776"
+      "passwordSalt": "2398982b18690731d1ea0ca49777d545",
+      "passwordHash": "b6ada88d0c8e3042ec5697da6762b7efeecfa9c6961f78e0a3e88b4f1659c5872223365d068dc629850ce94b950551c2b80f12bf96d548ac45b956caa816ae79"
     },
     {
       "roles": [
@@ -171,9 +141,134 @@
       "passwordAlgorithm": "sha512",
       "passwordHash": "936acdaeb595ede30d38925ed8ffe97ef6510f8546d39c05be41148ac7a1b11d01e78dc97caf35197b88395538b12840781ba3a4ca95dbd9920ae7916435c28b",
       "passwordSalt": "b22a9c5d7acb3f5268f38e4bc98b8c2d"
+    },
+    {
+      "roles": [
+        "emr"
+      ],
+      "clientID": "isanteplus-remote",
+      "name": "iSantePlus Remote (54.187.112.61)",
+      "passwordAlgorithm": "sha512",
+      "passwordHash": "3326034036d35ef5db5ffacc14d04032de833e0b80319bfe3f69699c74bb64b0bb55e415ca8dc65bcf17f7fb0f8577df0894f43af849b25fd43450ee4a11439b",
+      "passwordSalt": "59438b63f7f65b6a562cb74e0b7b185d"
+    },
+    {
+      "roles": [
+        "emr"
+      ],
+      "clientID": "openmrs",
+      "name": "OpenMRS",
+      "passwordAlgorithm": "sha512",
+      "passwordHash": "158050b31ee25b73267d93940f4d91f0669ff450a03e02946cb37c620a35390ec48e778641e5f977f5daf1e9c440d92589c453ae072f984f988979739478a670",
+      "passwordSalt": "388da9432fd24e60b65308fee249fa40"
+    },
+    {
+      "roles": [
+        "emr"
+      ],
+      "clientID": "ips",
+      "name": "IPS",
+      "passwordAlgorithm": "sha512",
+      "passwordHash": "05f47838690b663a52b0228b5afc40ac18ddd0d2441153996e8be8ae0c7e45792bc2f5287377741a84d31a02aef7af6d48af2a11010427f16dc874aa04059d05",
+      "passwordSalt": "106a73198482045721baf40c6aa86e18"
+    },
+    {
+      "roles": [
+        "emr"
+      ],
+      "clientID": "isanteplus-73106",
+      "name": "Ste Hélène (73106)",
+      "passwordAlgorithm": "sha512",
+      "passwordHash": "c5634deddd0a73512fa498304cc47f0a75f935499a6355899090285ce3387d32711cfe1910dab410ed06e1c18cc5a1ae5b8443c47dc6d6f503cad8f73a9a7896",
+      "passwordSalt": "0d1a8f06df5f87a7970bb34c1378fc86"
+    },
+    {
+      "roles": [
+        "emr"
+      ],
+      "clientID": "isanteplus-54111",
+      "name": "Sainte Claire d'Assise (54111)",
+      "passwordAlgorithm": "sha512",
+      "passwordHash": "5b8508b9960ede0ff15baffc659d0ed980caff493357bd55c7c9de6ded5620ecef90808bfe822cf2f47b6bca0f1f48670ff431dbd67e003a8d221076abd45697",
+      "passwordSalt": "f344d89cf72c017218fac61c8d24ff0e"
+    },
+    {
+      "roles": [
+        "emr"
+      ],
+      "clientID": "isanteplus-75101",
+      "name": "Ste Anne (75101)",
+      "passwordAlgorithm": "sha512",
+      "passwordHash": "fd42ebf35d65bf03a6d927f1404b626658b960f669853827c450752b2e4182145f2558f1f82c2d3ef24cb12cd5b2b2552b6f4aa52690bc59fe4cd58ac0e7d113",
+      "passwordSalt": "37b582a96357b903c9a55cb11d86e17b"
     }
   ],
   "Channels": [
+    {
+      "name": "Candidate matches from openCR",
+      "description": "FHIR $match against the client registry. The EMR posts a draft (unsaved) patient at registration and gets back candidates graded certain/potential, so a clerk can see an existing national record before creating a duplicate. Read-only: scores against the registry, writes nothing.",
+      "urlPattern": "^/CR/match.*$",
+      "isAsynchronousProcess": false,
+      "methods": [
+        "POST"
+      ],
+      "type": "http",
+      "priority": 1,
+      "tcpPort": null,
+      "tcpHost": null,
+      "pollingSchedule": null,
+      "requestBody": true,
+      "responseBody": true,
+      "allow": [
+        "emr"
+      ],
+      "whitelist": [],
+      "authType": "private",
+      "routes": [
+        {
+          "name": "Score a draft patient",
+          "type": "http",
+          "status": "enabled",
+          "secured": false,
+          "host": "opencr",
+          "port": 3000,
+          "path": "",
+          "pathTransform": "s/CR\\/match/match\\/matches/g",
+          "primary": true,
+          "username": "",
+          "password": "",
+          "forwardAuthHeader": false
+        }
+      ],
+      "matchContentTypes": [],
+      "matchContentRegex": null,
+      "matchContentXpath": null,
+      "matchContentJson": null,
+      "matchContentValue": null,
+      "properties": [],
+      "txViewAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
+      "txViewFullAcl": [],
+      "txRerunAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
+      "alerts": [],
+      "status": "enabled",
+      "rewriteUrls": false,
+      "addAutoRewriteRules": true,
+      "rewriteUrlsConfig": [],
+      "autoRetryEnabled": false,
+      "autoRetryPeriodMinutes": 600000000
+    },
     {
       "name": "Add or Get Resource Data From/To openCR",
       "description": "Add or Get Resource Data From/To openCR",
@@ -241,11 +336,7 @@
       "addAutoRewriteRules": true,
       "rewriteUrlsConfig": [],
       "autoRetryEnabled": false,
-      "autoRetryPeriodMinutes": 600000000,
-      "updatedBy": {
-        "id": "6706830df3872ffda9da40fa",
-        "name": "Super User"
-      }
+      "autoRetryPeriodMinutes": 600000000
     },
     {
       "name": "SHR - FHIR Passthrough",
@@ -308,11 +399,7 @@
       "addAutoRewriteRules": true,
       "rewriteUrlsConfig": [],
       "autoRetryEnabled": false,
-      "autoRetryPeriodMinutes": 600000000000,
-      "updatedBy": {
-        "id": "6706830df3872ffda9da40fa",
-        "name": "Super User"
-      }
+      "autoRetryPeriodMinutes": 600000000000
     },
     {
       "name": "XDS.b Mediator",
@@ -375,10 +462,6 @@
       "rewriteUrlsConfig": [],
       "autoRetryEnabled": false,
       "autoRetryPeriodMinutes": 60,
-      "updatedBy": {
-        "id": "6706830df3872ffda9da40fa",
-        "name": "Super User"
-      },
       "matchContentJson": null,
       "matchContentRegex": null,
       "matchContentValue": null,
@@ -388,7 +471,7 @@
       "tcpPort": null
     },
     {
-      "name": "XDS.b Mediator",
+      "name": "XDS.b Mediator - Repository",
       "description": "XDS.b Mediator channel for https://github.com/IsantePlus/openhim-mediator-xds",
       "urlPattern": "^/xdsbrepository$",
       "isAsynchronousProcess": false,
@@ -410,7 +493,7 @@
       "authType": "private",
       "routes": [
         {
-          "name": "XDS.b Mediator",
+          "name": "XDS.b Mediator - Repository",
           "type": "http",
           "status": "enabled",
           "secured": false,
@@ -448,10 +531,6 @@
       "rewriteUrlsConfig": [],
       "autoRetryEnabled": false,
       "autoRetryPeriodMinutes": 60,
-      "updatedBy": {
-        "id": "6706830df3872ffda9da40fa",
-        "name": "Super User"
-      },
       "matchContentJson": null,
       "matchContentRegex": null,
       "matchContentValue": null,
@@ -513,10 +592,6 @@
       "rewriteUrlsConfig": [],
       "autoRetryEnabled": false,
       "autoRetryPeriodMinutes": 60,
-      "updatedBy": {
-        "id": "6706830df3872ffda9da40fa",
-        "name": "Super User"
-      },
       "matchContentJson": null,
       "matchContentRegex": null,
       "matchContentValue": null,
@@ -587,11 +662,7 @@
       "addAutoRewriteRules": true,
       "rewriteUrlsConfig": [],
       "autoRetryEnabled": false,
-      "autoRetryPeriodMinutes": 60,
-      "updatedBy": {
-        "id": "6706830df3872ffda9da40fa",
-        "name": "Super User"
-      }
+      "autoRetryPeriodMinutes": 60
     },
     {
       "name": "lnsp-mediator",
@@ -668,12 +739,139 @@
       "rewriteUrlsConfig": [],
       "autoRetryEnabled": false,
       "autoRetryPeriodMinutes": 60,
-      "updatedBy": {
-        "id": "6706830df3872ffda9da40fa",
-        "name": "Super User"
-      },
       "alerts": [],
       "priority": 4
+    },
+    {
+      "name": "Consolidated Pipeline -> FHIR Router",
+      "description": "Routes pipeline FHIR bundles: Patient->OpenCR, clinical->SHR (fhir-router mediator)",
+      "urlPattern": "^/consolidated/fhir.*$",
+      "isAsynchronousProcess": false,
+      "methods": [
+        "POST"
+      ],
+      "type": "http",
+      "priority": 1,
+      "tcpPort": null,
+      "tcpHost": null,
+      "pollingSchedule": null,
+      "requestBody": true,
+      "responseBody": true,
+      "allow": [
+        "emr"
+      ],
+      "whitelist": [],
+      "authType": "private",
+      "routes": [
+        {
+          "name": "FHIR Router",
+          "type": "http",
+          "status": "enabled",
+          "secured": false,
+          "host": "fhir-router",
+          "port": 3000,
+          "path": "/fhir",
+          "pathTransform": "s/consolidated\\/fhir/fhir/g",
+          "primary": true,
+          "username": "",
+          "password": "",
+          "forwardAuthHeader": false
+        }
+      ],
+      "matchContentTypes": [],
+      "matchContentRegex": null,
+      "matchContentXpath": null,
+      "matchContentJson": null,
+      "matchContentValue": null,
+      "properties": [],
+      "txViewAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
+      "txViewFullAcl": [],
+      "txRerunAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
+      "alerts": [],
+      "status": "enabled",
+      "rewriteUrls": false,
+      "addAutoRewriteRules": true,
+      "rewriteUrlsConfig": [],
+      "autoRetryEnabled": false,
+      "autoRetryPeriodMinutes": 600000000
+    },
+    {
+      "name": "SHR - Consolidated IPS",
+      "description": "Read-side: GET a unified IPS across all of a person's sites (SHR mediator /ips, MPI-resolved)",
+      "urlPattern": "^/SHR/ips.*$",
+      "isAsynchronousProcess": false,
+      "methods": [
+        "GET"
+      ],
+      "type": "http",
+      "priority": 1,
+      "tcpPort": null,
+      "tcpHost": null,
+      "pollingSchedule": null,
+      "requestBody": false,
+      "responseBody": true,
+      "allow": [
+        "emr",
+        "shr"
+      ],
+      "whitelist": [],
+      "authType": "private",
+      "routes": [
+        {
+          "name": "SHR IPS",
+          "type": "http",
+          "status": "enabled",
+          "secured": false,
+          "host": "shr",
+          "port": 3000,
+          "path": "",
+          "pathTransform": "s/SHR\\/ips/ips/g",
+          "primary": true,
+          "username": "",
+          "password": "",
+          "forwardAuthHeader": false
+        }
+      ],
+      "matchContentTypes": [],
+      "matchContentRegex": null,
+      "matchContentXpath": null,
+      "matchContentJson": null,
+      "matchContentValue": null,
+      "properties": [],
+      "txViewAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
+      "txViewFullAcl": [],
+      "txRerunAcl": [
+        "admin",
+        "shr",
+        "emr",
+        "pipeline",
+        "xds"
+      ],
+      "alerts": [],
+      "status": "enabled",
+      "rewriteUrls": false,
+      "addAutoRewriteRules": true,
+      "rewriteUrlsConfig": [],
+      "autoRetryEnabled": false,
+      "autoRetryPeriodMinutes": 600000000
     }
   ]
 }

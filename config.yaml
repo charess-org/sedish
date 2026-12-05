@@ -11,7 +11,8 @@ packages:
   - shared-health-record-fhir
   - client-registry-opencr
   - emr-isanteplus
-  - data-pipeline-isanteplus           # One pipeline per iSantePlus instance
+  - data-pipeline-consolidated-server
+  - fhir-router-mediator
   # Not needed for core HIE — uncomment to enable:
   # - monitoring                        # Grafana/Prometheus/Loki (~7 containers, ~3GB RAM)
   # - identity-access-manager-keycloak  # SSO — OpenHIM works without it (~1GB RAM)

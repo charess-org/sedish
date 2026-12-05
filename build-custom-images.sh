@@ -72,3 +72,31 @@ docker build -t isanteplus-mysql:5.7.44 ./projects/isanteplus-db
 # Build custom Elasticsearch image with phonetic + string-similarity-scoring plugins
 docker build -t docker.elastic.co/elasticsearch/elasticsearch:local ./packages/analytics-datastore-elastic-search
 
+# Tag must match the opencr-es image in packages/client-registry-opencr/docker-compose-es.yml.
+docker build -t opencr-es:local ./packages/client-registry-opencr/docker/opencr-es
+
+PIPELINE_SRC=".build/sedish-fhir-pipeline"
+if [ -d "$PIPELINE_SRC/.git" ]; then
+  git -C "$PIPELINE_SRC" pull --ff-only || true
+else
+  git clone --depth 1 https://github.com/DIGI-UW/sedish-fhir-pipeline.git "$PIPELINE_SRC"
+fi
+docker build -t sedish-fhir-pipeline:local "$PIPELINE_SRC"
+
+ROUTER_SRC=".build/fhir-router-mediator"
+if [ -d "$ROUTER_SRC/.git" ]; then
+  git -C "$ROUTER_SRC" pull --ff-only || true
+else
+  gh repo clone DIGI-UW/fhir-router-mediator "$ROUTER_SRC" -- --depth 1 \
+    || git clone --depth 1 https://github.com/DIGI-UW/fhir-router-mediator.git "$ROUTER_SRC"
+fi
+docker build -t fhir-router-mediator:local "$ROUTER_SRC"
+
+SHR_SRC=".build/shared-health-record"
+if [ -d "$SHR_SRC/.git" ]; then
+  git -C "$SHR_SRC" fetch --depth 1 origin develop && git -C "$SHR_SRC" reset --hard origin/develop || true
+else
+  gh repo clone DIGI-UW/shared-health-record "$SHR_SRC" -- --depth 1 --branch develop \
+    || git clone --depth 1 --branch develop https://github.com/DIGI-UW/shared-health-record.git "$SHR_SRC"
+fi
+docker build -t shared-health-record:local "$SHR_SRC"
