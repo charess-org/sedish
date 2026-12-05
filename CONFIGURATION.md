@@ -364,7 +364,5 @@ What each package in this PR reads, and what it has to agree with.
 - On the instances: the `ips` module is not installed, `xdssender` still points clinical push at
   `sedish.net`, `mpi-client.endpoint.match.addr` is set on 44 only, and xds-sender is 2.5.8-SNAPSHOT
   rather than 2.6.1.
-- All three instances answer `GET /openmrs/ws/rest/v1/systemsetting` without authentication, and
-  that includes secrets such as `mpi-client.security.authtoken` (checked 2026-11-19). Anyone who can
-  reach port 8080 can read the OpenHIM client passwords. This needs fixing with CHARESS, and the
-  exposed credentials rotating.
+- The three instances expose their OpenHIM client credentials without authentication (reported to
+  CHARESS on 2026-11-19). This needs fixing with CHARESS, and the exposed credentials rotating.
