@@ -98,7 +98,9 @@
     }
   ],
   "matching": {
-    "tool": "elasticsearch"
+    "tool": "elasticsearch",
+    "propagateGoldenRecordMoves": true,
+    "goldenRecordMoveTieBreak": "stay"
   },
   "systems": {
     "CRBaseURI": "http://openclientregistry.org/fhir",

@@ -2,7 +2,7 @@ version: "3.9"
 
 services:
   opencr-es:
-    image: intrahealth/elasticsearch:latest
+    image: itechuw/elasticsearch-opencr:sha-0932285
     restart: unless-stopped
     environment:
       - node.name=es01
@@ -25,4 +25,3 @@ networks:
     external: true
     name: opencr
   default:
-    

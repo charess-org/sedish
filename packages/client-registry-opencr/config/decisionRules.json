@@ -25,14 +25,16 @@
       "fields": {
         "biometric": {
           "algorithm": "exact",
+          "weight": 100,
           "fhirpath": "identifier.where(system='http://isanteplus.org/openmrs/fhir2/6-biometrics-national-reference-code').value",
           "espath": "biometric",
           "null_handling": "conservative",
           "null_handling_both": "conservative"
         }
       },
-      "potentialMatchThreshold": 2,
-      "autoMatchThreshold": 2
+      "potentialMatchThreshold": 101,
+      "autoMatchThreshold": 101,
+      "onGoldenRecordMove": "merge"
     },
     {
       "__description": "Rule 2: Code National exact match — national ID",
@@ -41,14 +43,16 @@
       "fields": {
         "code_national": {
           "algorithm": "exact",
+          "weight": 90,
           "fhirpath": "identifier.where(system='http://isanteplus.org/openmrs/fhir2/5-code-national').value",
           "espath": "codeNational",
           "null_handling": "conservative",
           "null_handling_both": "conservative"
         }
       },
-      "potentialMatchThreshold": 2,
-      "autoMatchThreshold": 2
+      "potentialMatchThreshold": 91,
+      "autoMatchThreshold": 91,
+      "onGoldenRecordMove": "merge"
     },
     {
       "__description": "Rule 3: Code National + full demographics — national ID with demographic confirmation",
@@ -57,6 +61,7 @@
       "fields": {
         "code_national": {
           "algorithm": "exact",
+          "weight": 16,
           "fhirpath": "identifier.where(system='http://isanteplus.org/openmrs/fhir2/5-code-national').value",
           "espath": "codeNational",
           "null_handling": "conservative",
@@ -64,6 +69,7 @@
         },
         "family": {
           "algorithm": "exact",
+          "weight": 16,
           "fhirpath": "name.where(use='official').family",
           "espath": "family",
           "null_handling": "conservative",
@@ -71,6 +77,7 @@
         },
         "given": {
           "algorithm": "exact",
+          "weight": 16,
           "fhirpath": "name.where(use='official').first().given",
           "espath": "given",
           "null_handling": "conservative",
@@ -78,6 +85,7 @@
         },
         "gender": {
           "algorithm": "exact",
+          "weight": 16,
           "fhirpath": "gender",
           "espath": "gender",
           "null_handling": "conservative",
@@ -85,14 +93,16 @@
         },
         "birthDate": {
           "algorithm": "exact",
+          "weight": 16,
           "fhirpath": "birthDate",
           "espath": "birthDate",
           "null_handling": "conservative",
           "null_handling_both": "conservative"
         }
       },
-      "potentialMatchThreshold": 6,
-      "autoMatchThreshold": 6
+      "potentialMatchThreshold": 81,
+      "autoMatchThreshold": 81,
+      "onGoldenRecordMove": "merge"
     },
     {
       "__description": "Rule 4: iSantePlus ID + full demographics — facility ID with demographic confirmation",
@@ -101,6 +111,7 @@
       "fields": {
         "isanteplus_id": {
           "algorithm": "exact",
+          "weight": 14,
           "fhirpath": "identifier.where(system='http://isanteplus.org/openmrs/fhir2/3-isanteplus-id').value",
           "espath": "isanteplusId",
           "null_handling": "conservative",
@@ -108,6 +119,7 @@
         },
         "family": {
           "algorithm": "exact",
+          "weight": 14,
           "fhirpath": "name.where(use='official').family",
           "espath": "family",
           "null_handling": "conservative",
@@ -115,6 +127,7 @@
         },
         "given": {
           "algorithm": "exact",
+          "weight": 14,
           "fhirpath": "name.where(use='official').first().given",
           "espath": "given",
           "null_handling": "conservative",
@@ -122,6 +135,7 @@
         },
         "gender": {
           "algorithm": "exact",
+          "weight": 14,
           "fhirpath": "gender",
           "espath": "gender",
           "null_handling": "conservative",
@@ -129,14 +143,16 @@
         },
         "birthDate": {
           "algorithm": "exact",
+          "weight": 14,
           "fhirpath": "birthDate",
           "espath": "birthDate",
           "null_handling": "conservative",
           "null_handling_both": "conservative"
         }
       },
-      "potentialMatchThreshold": 6,
-      "autoMatchThreshold": 6
+      "potentialMatchThreshold": 71,
+      "autoMatchThreshold": 71,
+      "onGoldenRecordMove": "merge"
     },
     {
       "__description": "Rule 5: Exact demographics — given + family + gender + birthdate (no identifier needed)",
@@ -145,6 +161,7 @@
       "fields": {
         "given": {
           "algorithm": "exact",
+          "weight": 15,
           "fhirpath": "name.where(use='official').first().given",
           "espath": "given",
           "null_handling": "conservative",
@@ -152,6 +169,7 @@
         },
         "family": {
           "algorithm": "exact",
+          "weight": 15,
           "fhirpath": "name.where(use='official').family",
           "espath": "family",
           "null_handling": "conservative",
@@ -159,6 +177,7 @@
         },
         "gender": {
           "algorithm": "exact",
+          "weight": 15,
           "fhirpath": "gender",
           "espath": "gender",
           "null_handling": "conservative",
@@ -166,14 +185,15 @@
         },
         "birthDate": {
           "algorithm": "exact",
+          "weight": 15,
           "fhirpath": "birthDate",
           "espath": "birthDate",
           "null_handling": "conservative",
           "null_handling_both": "conservative"
         }
       },
-      "potentialMatchThreshold": 5,
-      "autoMatchThreshold": 6
+      "potentialMatchThreshold": 61,
+      "autoMatchThreshold": 62
     },
     {
       "__description": "Rule 6: Swapped name detection — catches given/family entered in wrong order",
@@ -182,6 +202,7 @@
       "fields": {
         "given": {
           "algorithm": "exact",
+          "weight": 12.5,
           "fhirpath": "name.where(use='official').first().given",
           "espath": "family",
           "null_handling": "conservative",
@@ -189,6 +210,7 @@
         },
         "family": {
           "algorithm": "exact",
+          "weight": 12.5,
           "fhirpath": "name.where(use='official').family",
           "espath": "given",
           "null_handling": "conservative",
@@ -196,6 +218,7 @@
         },
         "gender": {
           "algorithm": "exact",
+          "weight": 12.5,
           "fhirpath": "gender",
           "espath": "gender",
           "null_handling": "conservative",
@@ -203,14 +226,15 @@
         },
         "birthDate": {
           "algorithm": "exact",
+          "weight": 12.5,
           "fhirpath": "birthDate",
           "espath": "birthDate",
           "null_handling": "conservative",
           "null_handling_both": "conservative"
         }
       },
-      "potentialMatchThreshold": 5,
-      "autoMatchThreshold": 6
+      "potentialMatchThreshold": 51,
+      "autoMatchThreshold": 52
     },
     {
       "__description": "Rule 7: Fuzzy demographics — catches minor typos in names and birthdates",
@@ -219,6 +243,7 @@
       "fields": {
         "family": {
           "algorithm": "jaro-winkler-similarity",
+          "weight": 10,
           "threshold": 0.8,
           "fhirpath": "name.where(use='official').family",
           "espath": "family",
@@ -227,6 +252,7 @@
         },
         "given": {
           "algorithm": "jaro-winkler-similarity",
+          "weight": 10,
           "threshold": 0.8,
           "fhirpath": "name.where(use='official').first().given",
           "espath": "given",
@@ -235,13 +261,15 @@
         },
         "gender": {
           "algorithm": "exact",
+          "weight": 10,
           "fhirpath": "gender",
           "espath": "gender",
           "null_handling": "conservative",
           "null_handling_both": "conservative"
         },
         "birthDate": {
-          "algorithm": "DateDamerau",
+          "algorithm": "dateDamerau",
+          "weight": 10,
           "threshold": 0.8,
           "fhirpath": "birthDate",
           "espath": "birthDate",
@@ -249,8 +277,8 @@
           "null_handling_both": "conservative"
         }
       },
-      "potentialMatchThreshold": 5,
-      "autoMatchThreshold": 6
+      "potentialMatchThreshold": 41,
+      "autoMatchThreshold": 42
     },
     {
       "__description": "Rule 8: Exact names + fuzzy birthdate — catches birthdate typos with exact name match",
@@ -259,6 +287,7 @@
       "fields": {
         "given": {
           "algorithm": "exact",
+          "weight": 7.5,
           "fhirpath": "name.where(use='official').first().given",
           "espath": "given",
           "null_handling": "conservative",
@@ -266,6 +295,7 @@
         },
         "family": {
           "algorithm": "exact",
+          "weight": 7.5,
           "fhirpath": "name.where(use='official').family",
           "espath": "family",
           "null_handling": "conservative",
@@ -273,13 +303,15 @@
         },
         "gender": {
           "algorithm": "exact",
+          "weight": 7.5,
           "fhirpath": "gender",
           "espath": "gender",
           "null_handling": "conservative",
           "null_handling_both": "conservative"
         },
         "birthDate": {
-          "algorithm": "DateDamerau",
+          "algorithm": "dateDamerau",
+          "weight": 7.5,
           "threshold": 0.8,
           "fhirpath": "birthDate",
           "espath": "birthDate",
@@ -287,8 +319,8 @@
           "null_handling_both": "conservative"
         }
       },
-      "potentialMatchThreshold": 5,
-      "autoMatchThreshold": 6
+      "potentialMatchThreshold": 31,
+      "autoMatchThreshold": 32
     },
     {
       "__description": "Rule 9: Code National + demographics without birthdate — for patients with missing DOB",
@@ -297,6 +329,7 @@
       "fields": {
         "code_national": {
           "algorithm": "exact",
+          "weight": 5,
           "fhirpath": "identifier.where(system='http://isanteplus.org/openmrs/fhir2/5-code-national').value",
           "espath": "codeNational",
           "null_handling": "conservative",
@@ -304,6 +337,7 @@
         },
         "family": {
           "algorithm": "exact",
+          "weight": 5,
           "fhirpath": "name.where(use='official').family",
           "espath": "family",
           "null_handling": "conservative",
@@ -311,6 +345,7 @@
         },
         "given": {
           "algorithm": "exact",
+          "weight": 5,
           "fhirpath": "name.where(use='official').first().given",
           "espath": "given",
           "null_handling": "conservative",
@@ -318,14 +353,15 @@
         },
         "gender": {
           "algorithm": "exact",
+          "weight": 5,
           "fhirpath": "gender",
           "espath": "gender",
           "null_handling": "conservative",
           "null_handling_both": "conservative"
         }
       },
-      "potentialMatchThreshold": 5,
-      "autoMatchThreshold": 6
+      "potentialMatchThreshold": 21,
+      "autoMatchThreshold": 22
     },
     {
       "__description": "Rule 10: Phone + demographics — for patients without identifiers",
@@ -334,6 +370,7 @@
       "fields": {
         "phone": {
           "algorithm": "exact",
+          "weight": 2.5,
           "fhirpath": "telecom.where(system='phone').value",
           "espath": "phone",
           "null_handling": "conservative",
@@ -341,6 +378,7 @@
         },
         "family": {
           "algorithm": "exact",
+          "weight": 2.5,
           "fhirpath": "name.where(use='official').family",
           "espath": "family",
           "null_handling": "conservative",
@@ -348,6 +386,7 @@
         },
         "given": {
           "algorithm": "exact",
+          "weight": 2.5,
           "fhirpath": "name.where(use='official').first().given",
           "espath": "given",
           "null_handling": "conservative",
@@ -355,14 +394,15 @@
         },
         "gender": {
           "algorithm": "exact",
+          "weight": 2.5,
           "fhirpath": "gender",
           "espath": "gender",
           "null_handling": "conservative",
           "null_handling_both": "conservative"
         }
       },
-      "potentialMatchThreshold": 5,
-      "autoMatchThreshold": 6
+      "potentialMatchThreshold": 11,
+      "autoMatchThreshold": 12
     }
   ]
 }

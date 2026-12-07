@@ -3,10 +3,11 @@ version: '3.9'
 services:
 
   opencr:
-    image: itechuw/opencr:bac5a14-2
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: itechuw/opencr:sha-0932285
+    # OpenCR reads and rewrites config_${NODE_ENV}.json at runtime, but swarm configs are read-only,
+    # so config.json is mounted as config_ro.json and copied into place on each start.
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["cp /src/server/config/config_ro.json /src/server/config/config_$${NODE_ENV}.json && exec node lib/app.js"]
     environment:
       - NODE_ENV=docker
       - HAPI_FHIR_URL=http://opencr-fhir:8080/fhir/metadata
@@ -25,7 +26,7 @@ services:
       - default
       - openhim
     deploy:
-      replicas: 1    
+      replicas: 1
       restart_policy:
         condition: on-failure
 
