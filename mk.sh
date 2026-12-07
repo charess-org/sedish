@@ -1,12 +1,12 @@
-./build-custom-images.sh 
+./build-custom-images.sh
 ./build-image.sh
 
 #openhim
 
 # ./instant package remove -n interoperability-layer-openhim --env-file .env
-# ./instant package init -n interoperability-layer-openhim --env-file .env 
+# ./instant package init -n interoperability-layer-openhim --env-file .env
 # ./instant package down -n interoperability-layer-openhim --env-file .env
-# ./instant package up -n interoperability-layer-openhim --env-file .env 
+# ./instant package up -n interoperability-layer-openhim --env-file .env
 
 
 #reverse proxy
@@ -29,25 +29,25 @@
 # ./instant package remove -n identity-access-manager-keycloak --env-file .env
 # ./instant package init -n identity-access-manager-keycloak --env-file .env
 
-#mysql 
+#mysql
 #./instant package remove -n database-mysql --env-file .env
-# ./instant package init -n database-mysql --env-file .env 
+# ./instant package init -n database-mysql --env-file .env
 # ./instant package down -n database-mysql --env-file .env
 # ./instant package up -n database-mysql --env-file .env
 
 #isanteplus
 #./instant package remove -n emr-isanteplus --env-file .env
-# ./instant package init -n emr-isanteplus --env-file .env 
+# ./instant package init -n emr-isanteplus --env-file .env
 
 # #opencr
-#./instant package remove -n client-registry-opencr --env-file .env
-#./instant package init -n client-registry-opencr --env-file #.env
+./instant package remove -n client-registry-opencr --env-file .env
+./instant package init -n client-registry-opencr --env-file #.env
 #./instant package down -n client-registry-opencr --env-file .env
-#./instant package up -n client-registry-opencr --env-file .env
+./instant package up -n client-registry-opencr --env-file .env
 
 # monitoring
-./instant package remove -n monitoring --env-file .env
-./instant package init -n monitoring --env-file .env -d
+# ./instant package remove -n monitoring --env-file .env
+# ./instant package init -n monitoring --env-file .env -d
 # ./instant package down -n monitoring --env-file .env
 # ./instant package up -n monitoring --env-file .env -d
 
@@ -69,18 +69,16 @@
 #./instant package remove -n fhiratastore-hapi-fhir --env-file .env
 #./instant package init -n fhiratastore-hapi-fhir --env-file .env
 #./instant package down -n fhiratastore-hapi-fhir --env-file .env
-#./instant package up -n fhiratastore-hapi-fhir --env-file .env 
+#./instant package up -n fhiratastore-hapi-fhir --env-file .env
 
-#shared-health-record-fhir 
+#shared-health-record-fhir
 #./instant package remove -n shared-health-record-fhir --env-file .env
-#./instant package init -n shared-health-record-fhir --env-file .env 
+#./instant package init -n shared-health-record-fhir --env-file .env
 #./instant package down -n shared-health-record-fhir --env-file .env
 #./instant package up -n shared-health-record-fhir --env-file .env
 
 # # LNSP Mediator
 #./instant package remove -n lnsp-mediator --env-file .env
-#./instant package init -n lnsp-mediator --env-file .env 
+#./instant package init -n lnsp-mediator --env-file .env
 # ./instant package down -n lnsp-mediator --env-file .env
 # ./instant package up -n lnsp-mediator --env-file .env -d
-
-
